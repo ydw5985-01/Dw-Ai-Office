@@ -807,13 +807,13 @@ main{display:block}
 
     <!-- ================= MEETING ================= -->
     <section class="view" data-view="meeting">
-      <div class="view-head"><h2>회의실</h2><p>실시간 사용 현황 · 예약은 이 기기에 저장돼요</p></div>
+      <div class="view-head"><h2>회의실</h2><p>예약 현황 · 예약은 이 기기에 저장돼요</p></div>
       <div class="card">
         <div class="row-title"><span>지금 회의실</span><span class="chip chip-green" id="roomCount">0 / 3 사용 중</span></div>
         <div class="stack" id="roomList"></div>
       </div>
       <div class="card">
-        <div class="row-title"><span>새 예약</span><span class="muted">피비서가 확인해요</span></div>
+        <div class="row-title"><span>새 예약</span><span class="muted">이 기기에 저장</span></div>
         <form id="bookingForm" class="form-grid" autocomplete="off">
           <label for="bkRoom">회의실
             <select id="bkRoom">
@@ -902,7 +902,7 @@ main{display:block}
       </div>
       <div class="card">
         <div class="row-title"><span>한도 안내</span><span class="chip chip-gold">Free 플랜</span></div>
-        <p class="hint" style="margin:0">응모·개발·리서치 작업이 늘면 클부장과 그록 차장의 한도가 먼저 소진돼요. 자정에 자동으로 채워집니다.</p>
+        <p class="hint" style="margin:0">지금은 기록된 AI 사용량이 없어 모두 0이에요. 사용량은 실제 기록이 있을 때만 늘어나고, 한도는 매일 자정에 초기화됩니다.</p>
       </div>
     </section>
 
@@ -2202,7 +2202,9 @@ function renderRevenue() {
     chart.push({ d: days[(d.getDay() + 6) % 7], v: Math.round(sum / 1000) });
   }
   const maxV = Math.max(...chart.map(x => x.v), 1);
-  $('#revChart').innerHTML = chart.map(x => {
+  if (!added.length) {
+    $('#revChart').innerHTML = '<div style="width:100%;align-self:center;text-align:center;color:var(--ink-3);font-size:12.5px;font-weight:700">아직 기록된 수익이 없어요.</div>';
+  } else $('#revChart').innerHTML = chart.map(x => {
     const h = x.v ? Math.max(6, Math.round(x.v / maxV * 100)) : 0;
     return `
     <div class="col">
