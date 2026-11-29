@@ -4,7 +4,7 @@ DW AI 오피스 — 회장님 전용 AI 오피스 웹앱
 
 ## 보기
 - 로컬: `index.html`을 브라우저로 열면 됩니다(오프라인 동작).
-- 웹: GitHub Pages 배포 시 https://ydw5985-01.github.io/dw-ai-office/
+- 웹: GitHub Pages 배포 시 https://ydw5985-01.github.io/Dw-Ai-Office/
 
 ## 기능
 - 4F 회장·비서 기획실 / 3F 핵심 실무·개발실 / 2F 전략 검수실 / 1F 현장 실행·응모실
