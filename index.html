@@ -1889,7 +1889,7 @@ function seedRealWork() {
   /* 새로 끝난 일은 id로만 덧붙입니다 (직접 남긴 기록은 그대로) */
   const have = new Set(acts().map(a => a.id));
   const merged = acts().concat(SEED_ACTS.filter(a => !have.has(a.id)));
-  merged.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+  merged.sort((a, b) => (Date.parse(b.t) || 0) - (Date.parse(a.t) || 0));
   db.set('acts', merged);
   if (entries().length === 0) db.set('entries', SEED_ENTRIES.slice());
   if (events().length === 0) db.set('events', SEED_EVENTS.slice());
