@@ -1284,19 +1284,19 @@ const MEMBERS = [
     task: '오늘 진행 브리핑 · 발행 결재 대기 목록 정리', state: 'run' },
   { id: 'chief', name: '클부장', role: '개발 총괄', floor: 3, kind: 'lion',
     quotaLimit: 110, pos: { x: 32, y: 54 },
-    task: 'DW AI 오피스 v19 배포 · GitHub Pages & 홈화면 아이콘 적용 완료', state: 'done' },
+    task: 'DW AI 오피스 v19 배포 · GitHub Pages & 홈화면 아이콘 적용', state: 'done' },
   { id: 'grok', name: '그록 차장', role: '코드 리뷰 · 동기화', floor: 3, kind: 'wolf',
     quotaLimit: 100, pos: { x: 64, y: 60 },
     task: 'v19 코드 검증 · 라이브 페이지 동기화 확인', state: 'run' },
   { id: 'ji', name: '지과장', role: '리서치 · 일정/가족 관리', floor: 2, kind: 'cat',
     quotaLimit: 90, pos: { x: 32, y: 55 },
-    task: '티스토리 SEO 카테고리 4개 세팅 · 블로그 설정 완료', state: 'done' },
+    task: '티스토리 SEO 카테고리 4개 세팅 · 블로그 정보 설정', state: 'done' },
   { id: 'gem', name: '제미대리', role: '교차 검증 · 전략 문서', floor: 2, kind: 'retr',
     quotaLimit: 90, pos: { x: 63, y: 62 },
-    task: '티스토리 애드센스 수익화 구조 설계 완료', state: 'done' },
+    task: '티스토리 애드센스 수익화 구조 설계', state: 'done' },
   { id: 'ju', name: '피주임', role: '네이버 블로그 전담', floor: 1, kind: 'peng',
     quotaLimit: 80, pos: { x: 19, y: 60 },
-    task: '☆율스 베이커리 초안 3편 임시저장 진행 중 (2편 저장 · 3편 작성 중, 발행 결재 대기)', state: 'run' },
+    task: '☆율스 베이커리 초안 3편 임시저장 진행 중 (발행 결재 대기)', state: 'run' },
   { id: 'sa', name: '피사원', role: '티스토리 수익화 전담', floor: 1, kind: 'rabbit',
     quotaLimit: 80, pos: { x: 46, y: 64 },
     task: 'yulsdad.tistory.com 애드센스용 초안 3편 작성·임시저장 진행 중', state: 'run' },
@@ -1747,7 +1747,7 @@ function renderBuilding() {
       <div class="corner" aria-hidden="true">${f.icon}</div>
       ${f.members.map((mid, i) => {
         const m = memberById(mid);
-        return `<button class="char" data-member="${m.id}" style="left:${m.pos.x}%;top:${m.pos.y}%;--d:${(i * 0.45).toFixed(2)}s" aria-label="${m.name} 담당 역할 보기">
+        return `<button class="char" data-member="${m.id}" style="left:${m.pos.x}%;top:${m.pos.y}%;--d:${(i * 0.45).toFixed(2)}s" aria-label="${m.name} 지금 하는 일 보기">
           ${MASCOT[m.kind]}<span class="nametag">${m.name}</span>
         </button>`;
       }).join('')}
@@ -2100,7 +2100,7 @@ function renderDashboard() {
     <div class="lrow">
       ${MASCOT[m.kind]}
       <div class="lrow-main">
-        <b>${i + 1}. ${m.name} <span class="muted" style="font-weight:700">· ${n ? '기록 반영' : '대기 중'}</span></b>
+        <b>${i + 1}. ${m.name} <span class="muted" style="font-weight:700">· ${n ? '기록 반영' : (m.state === 'wait' ? '대기 중' : '진행 중')}</span></b>
         <div class="bar-track" style="margin-top:7px"><div class="bar-fill" style="width:${n ? Math.max(4, n / rmax * 100) : 0}%"></div></div>
       </div>
       <div class="lrow-side"><span class="chip ${n ? 'chip-blue' : ''}">${nf(n)}건</span></div>
