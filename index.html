@@ -391,11 +391,11 @@ main{display:block}
 [data-theme="dark"] .tabbar{background:rgba(14,18,27,.86);border-top-color:rgba(255,255,255,.07)}
 .tab{
   flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:7px 1px 5px;border-radius:15px;color:#8b93a3;
-  font-size:9.8px;font-weight:800;letter-spacing:-.3px;line-height:1.15;
+  padding:7px 0 5px;border-radius:14px;color:#8b93a3;
+  font-size:9.2px;font-weight:800;letter-spacing:-.4px;line-height:1.15;
   transition:background .22s,color .22s,transform .15s;white-space:nowrap;
 }
-.tab .ico{font-size:20px;line-height:1;filter:grayscale(.25) saturate(.9);transition:transform .22s,filter .22s}
+.tab .ico{font-size:19px;line-height:1;filter:grayscale(.25) saturate(.9);transition:transform .22s,filter .22s}
 .tab:active{transform:scale(.95)}
 .tab.is-active{color:#2f4f8f;background:linear-gradient(180deg,#eaf1fc,#e2ebfa)}
 [data-theme="dark"] .tab{color:#79839a}
@@ -654,6 +654,53 @@ main{display:block}
 [data-style="clay"] .card{border-radius:30px}
 [data-style="clay"] .fc-badge{box-shadow:inset 0 2px 4px rgba(255,255,255,.45),0 6px 12px rgba(120,80,45,.22)}
 
+/* ============ B2B 납품영업 ============ */
+.b2b-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.b2b-stat{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.b2b-stat b{display:block;font-size:17px;font-weight:900;letter-spacing:-.6px;color:var(--ink);line-height:1.2}
+.b2b-stat span{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3);margin-top:4px;letter-spacing:-.2px}
+.b2b-lead{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.6;margin:12px 0 0}
+.b2b-lead b{color:var(--ink);font-weight:800}
+.flyer-link{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f7f1e6;margin-top:2px}
+.flyer-link img{display:block;width:100%;height:auto}
+.b2b-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.b2b-btns .btn{font-size:12.5px;padding:13px 8px;text-decoration:none}
+.b2b-group{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:9px;overflow:hidden;box-shadow:0 6px 18px rgba(23,30,53,.05)}
+[data-theme="dark"] .b2b-group{box-shadow:none}
+.b2b-group[open]{box-shadow:var(--shadow)}
+.b2b-group>summary{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;list-style:none}
+.b2b-group>summary::-webkit-details-marker{display:none}
+.bg-ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;flex:none;background:var(--gold-soft)}
+.bg-main{flex:1;min-width:0}
+.bg-main b{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-main span{display:block;font-size:11px;font-weight:700;color:var(--ink-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-count{font-size:11px;font-weight:800;color:var(--ink-2);background:var(--input);border-radius:999px;padding:4px 9px;flex:none}
+.bg-caret{font-size:11px;color:var(--ink-3);flex:none;transition:transform .2s}
+.b2b-group[open] .bg-caret{transform:rotate(180deg)}
+.b2b-list{border-top:1px solid var(--line);padding:2px 13px 11px}
+.b2b-item{padding:11px 1px;border-bottom:1px dashed var(--line)}
+.b2b-item:last-child{border-bottom:0;padding-bottom:3px}
+.bi-head{display:flex;align-items:baseline;gap:7px}
+.bi-head b{font-size:13px;font-weight:800;letter-spacing:-.2px;flex:1;min-width:0;line-height:1.35}
+.bi-tag{font-size:10px;font-weight:800;color:#8f6a24;background:var(--gold-soft);padding:2px 7px;border-radius:999px;flex:none;white-space:nowrap}
+[data-theme="dark"] .bi-tag{color:var(--gold)}
+.bi-addr{font-size:11.5px;color:var(--ink-2);font-weight:600;margin-top:3px;line-height:1.5}
+.bi-note{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px;line-height:1.5}
+.bi-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.bi-btn{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:8px 12px;border-radius:11px;text-decoration:none;border:1px solid transparent;line-height:1.2}
+.bi-btn.call{background:var(--blue-soft);color:var(--blue)}
+.bi-btn.link{background:var(--input);color:var(--ink-2);border-color:var(--line)}
+.bi-btn:active{transform:scale(.97)}
+.b2b-tips{display:flex;flex-direction:column;gap:8px}
+.b2b-tips li{font-size:12px;line-height:1.55;color:var(--ink-2);font-weight:600;padding-left:15px;position:relative}
+.b2b-tips li::before{content:"·";position:absolute;left:4px;top:-1px;font-weight:900;font-size:15px;color:var(--gold)}
+.b2b-hot{display:flex;flex-direction:column;gap:8px}
+.b2b-hot-row{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:15px;background:var(--card-2);border:1px solid var(--line)}
+.b2b-hot-main{flex:1;min-width:0}
+.b2b-hot-main b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+.b2b-hot-main span{display:block;font-size:11px;font-weight:700;color:var(--ink-3);margin-top:2px}
+.b2b-hot-star{font-size:11px;font-weight:900;color:var(--gold);flex:none}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
@@ -755,6 +802,7 @@ main{display:block}
           <span class="pill pill-gray"><span class="emo" aria-hidden="true">🏢</span>4개 층</span>
           <span class="pill pill-gray"><span class="emo" aria-hidden="true">👥</span>멤버 9명</span>
           <span class="pill pill-gray"><span class="emo" aria-hidden="true">📝</span>오늘 기록 <b id="heroToday">0</b>건</span>
+          <span class="pill pill-gray"><span class="emo" aria-hidden="true">🚚</span>B2B 후보 46곳</span>
         </div>
         <div class="member-line">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</div>
       </div>
@@ -804,7 +852,7 @@ main{display:block}
 
       <div class="foot">
         <p>4개 층 · 멤버 9명 · 오늘 기록 <b id="footTotal">0</b>건 · 데이터는 이 기기에 저장됩니다</p>
-        <p class="v">DW AI 오피스 v20 · 실제 기록과 진행 중인 작업만 표시합니다</p>
+        <p class="v">DW AI 오피스 v21 · 실제 기록과 진행 중인 작업만 표시합니다</p>
         <p class="names">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</p>
       </div>
     </section>
@@ -997,12 +1045,78 @@ main{display:block}
       </div>
     </section>
 
+    <!-- ================= B2B 납품영업 ================= -->
+    <section class="view" data-view="b2b">
+      <div class="view-head"><h2>납품 영업</h2><p>안양·평촌 보험사·오피스 단체간식 후보지 · 2026-11-29 조사</p></div>
+
+      <div class="card">
+        <div class="row-title"><span>율스베이커리 단체간식</span><span class="chip chip-gold">B2B</span></div>
+        <div class="b2b-stats">
+          <div class="b2b-stat"><b>5,000원</b><span>1인 예산</span></div>
+          <div class="b2b-stat"><b>30세트</b><span>최소 주문</span></div>
+          <div class="b2b-stat"><b>150,000원~</b><span>30세트 기준</span></div>
+        </div>
+        <p class="b2b-lead">시그니처 소금빵 + 구움과자 세트, <b>개별 위생 포장</b>. 회의·조회 시작 시각에 맞춰 전달하고, 예산·인원·건물별 구성은 협의로 조정합니다. 주문·문의 <b>010-5185-5985</b>.</p>
+      </div>
+
+      <div class="card">
+        <div class="row-title"><span>단체간식 제안서</span><span class="muted">탭하면 원본</span></div>
+        <a class="flyer-link" href="b2b-flyer.png" target="_blank" rel="noopener noreferrer" aria-label="제안서 원본 열기">
+          <img id="b2bFlyer" src="b2b-flyer.jpg" alt="율스베이커리 단체간식 제안서 — 1인 5,000원 · 최소 30세트 · 30세트 150,000원부터" loading="lazy" decoding="async" width="1240" height="1753">
+        </a>
+        <div class="b2b-btns">
+          <a class="btn primary" href="b2b-flyer.png" target="_blank" rel="noopener noreferrer" download>🖼 이미지 저장</a>
+          <a class="btn ghost" href="b2b-flyer.pdf" target="_blank" rel="noopener noreferrer" download>📄 인쇄용 PDF</a>
+        </div>
+        <p class="caption" style="text-align:left;margin:9px 2px 0">원본 3176×4492 PNG · PDF 1장 · 인쇄·전달용</p>
+      </div>
+
+      <div class="card">
+        <div class="row-title"><span>후보지 현황</span><span class="muted">권역별 정리</span></div>
+        <div class="b2b-stats">
+          <div class="b2b-stat"><b>46</b><span>후보지(곳)</span></div>
+          <div class="b2b-stat"><b>60여</b><span>입주 지점</span></div>
+          <div class="b2b-stat"><b>7</b><span>권역</span></div>
+        </div>
+        <p class="b2b-lead" style="margin-top:10px">한화생명빌딩 한 동에 <b>설계사 515명(11개 지점)</b>, 안양벤처텔 808호 <b>프리원안양 243명</b>이 단일 사무실 최대 규모예요. 우리 건물 6·7층부터 걸어서 20분 안 14곳이 먼저입니다.</p>
+      </div>
+
+      <div class="sec-head">
+        <h3>권역별 후보지</h3>
+        <span class="muted">권역을 눌러 펼치기</span>
+      </div>
+      <div id="b2bGroups"></div>
+
+      <div class="card">
+        <div class="row-title"><span>먼저 전화할 곳</span><span class="muted">규모 큰 순</span></div>
+        <div class="b2b-hot" id="b2bHot"></div>
+        <p class="caption" style="text-align:left;margin:11px 2px 0">번호는 지도 등록·GA 공시 기준 · 방문 전 전화로 층·시간 확인</p>
+      </div>
+
+      <div class="card">
+        <div class="row-title"><span>방문 메모</span><span class="muted">평일 기준</span></div>
+        <ul class="b2b-tips">
+          <li>보험 지점·GA는 <b>평일 09:00~18:00</b>. 오전 10~11시, 오후 2~4시가 자리에 있기 좋아요.</li>
+          <li>점심 12~13시와 오전 조회·교육 시간은 자리를 비우기 쉬워요.</li>
+          <li>길게 말고 <b>샘플 한 세트 + 제안서</b>만 두고 인사. 명함·박스에 "율스베이커리" 표기하면 로비 통과가 쉬워요.</li>
+          <li>층 정보는 공개 자료 기준이라 <b>방문 전 전화 확인</b> 권장. G스퀘어·한화생명빌딩·AFC는 방문 등록이 필요해요.</li>
+        </ul>
+      </div>
+
+      <div class="foot">
+        <p>후보지 46곳(지점 60여 개) 조사 · 권역별 방문 순서로 정리</p>
+        <p class="v">2026-11-29 지도(카카오·구글) 장소 확인 + 생명보험협회 GA 공시(2026-06-30) 교차 확인</p>
+        <p class="names">도보 시간은 카카오 도보 길찾기 · 차량은 TMAP 평일 10:00 예측</p>
+      </div>
+    </section>
+
   </main>
 </div>
 
 <!-- tab bar -->
 <nav class="tabbar" aria-label="주요 메뉴">
   <button class="tab is-active" data-tab="map" aria-current="page"><span class="ico" aria-hidden="true">🗺️</span><span>맵</span></button>
+  <button class="tab" data-tab="b2b"><span class="ico" aria-hidden="true">🚚</span><span>납품영업</span></button>
   <button class="tab" data-tab="meeting"><span class="ico" aria-hidden="true">💬</span><span>회의실</span></button>
   <button class="tab" data-tab="dashboard"><span class="ico" aria-hidden="true">📊</span><span>대시보드</span></button>
   <button class="tab" data-tab="calendar"><span class="ico" aria-hidden="true">📅</span><span>캘린더</span></button>
@@ -1046,7 +1160,7 @@ const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return 
 const root = document.documentElement;
 
 /* ================= storage ================= */
-const NS = 'dw.office.v20.';
+const NS = 'dw.office.v21.';
 const memStore = {};
 const db = {
   get(key, fallback) {
@@ -1286,31 +1400,31 @@ const MASCOT = {
 const MEMBERS = [
   { id: 'chairman', name: '회장님', role: '최종 의사결정', floor: 4, kind: 'tiger',
     quotaLimit: 120, pos: { x: 71, y: 57 },
-    task: '11/30 마감 3건 결재 대기 · 신한카드 응모 여부 결정', state: 'run' },
+    task: '11/30 마감 3건 결재 대기 · 납품영업 1차 방문 순서 결정', state: 'run' },
   { id: 'piseo', name: '피비서', role: '비서 · 일정 · 브리핑', floor: 4, kind: 'shiba',
     quotaLimit: 120, pos: { x: 27, y: 62 },
-    task: '오늘 성과 브리핑 · 매일 09:00 초안 스케줄 관리', state: 'run' },
+    task: '매일 루틴(08:15·09:00·10:00·매시간) 스케줄 관리 · 오늘 브리핑', state: 'run' },
   { id: 'chief', name: '클부장', role: '개발 총괄', floor: 3, kind: 'lion',
     quotaLimit: 110, pos: { x: 32, y: 54 },
-    task: 'DW AI 오피스 v20 배포 · 오늘 실적 현황판 반영', state: 'done' },
+    task: 'DW AI 오피스 v21 배포 · 납품영업 탭·최신 현황 반영', state: 'done' },
   { id: 'grok', name: '그록 차장', role: '코드 리뷰 · 동기화', floor: 3, kind: 'wolf',
     quotaLimit: 100, pos: { x: 64, y: 60 },
-    task: 'v20 코드 검증 · main·gh-pages 동기화 확인', state: 'run' },
+    task: 'v21 검증 · main·gh-pages 동기화 · 모바일 확인', state: 'run' },
   { id: 'ji', name: '지과장', role: '리서치 · 일정/가족 관리', floor: 2, kind: 'cat',
     quotaLimit: 90, pos: { x: 32, y: 55 },
-    task: '티스토리 SEO 카테고리 4개 · 블로그 정보 설정', state: 'done' },
+    task: '안양·평촌 납품 후보지 46곳 조사 완료 · 1차 방문 동선', state: 'done' },
   { id: 'gem', name: '제미대리', role: '교차 검증 · 전략 문서', floor: 2, kind: 'retr',
     quotaLimit: 90, pos: { x: 63, y: 62 },
-    task: '티스토리 애드센스 수익화 구조 설계 · 신청 시점 검토', state: 'done' },
-  { id: 'ju', name: '피주임', role: '네이버 블로그 전담', floor: 1, kind: 'peng',
+    task: '단체간식 제안서 PNG·PDF 제작 · 가격·조건 정리', state: 'done' },
+  { id: 'ju', name: '피주임', role: '네이버 블로그 · 스레드 전담', floor: 1, kind: 'peng',
     quotaLimit: 80, pos: { x: 19, y: 60 },
-    task: '네이버 블로그 3편 발행·사진 첨부 · 매일 09:00 초안 스케줄 가동', state: 'done' },
+    task: '스레드 3편 게시·일요일 휴무 반영 · 네이버 3편 발행', state: 'done' },
   { id: 'sa', name: '피사원', role: '티스토리 수익화 전담', floor: 1, kind: 'rabbit',
     quotaLimit: 80, pos: { x: 46, y: 64 },
-    task: '티스토리 3편 공개 발행·대표 사진 반영 · 애드센스 신청 준비', state: 'done' },
+    task: '티스토리 3편 공개 발행·대표 사진 · 애드센스 신청 준비', state: 'done' },
   { id: 'intern', name: '피인턴', role: '카드 응모 · 리뷰 전담', floor: 1, kind: 'puppy',
     quotaLimit: 80, pos: { x: 74, y: 60 },
-    task: '11/30 마감 2건 확인 필요 · 카드 응모·쿠팡 리뷰 처리', state: 'wait' }
+    task: '스레드 댓글·하트·맞팔 6명 · 11/30 마감 2건 확인 필요', state: 'wait' }
 ];
 
 const FLOORS = [
@@ -1318,28 +1432,28 @@ const FLOORS = [
     id: 4, name: '회장·비서 기획실', color: '#b8893c',
     grad: 'linear-gradient(160deg,#c79a4a,#a3762c)', icon: '🏛', members: ['chairman', 'piseo'],
     roles: '최종 의사결정 · 일정 · 브리핑',
-    focus: '오늘 작업 총괄 · 11/30 마감 3건 결재 대기',
+    focus: '오늘 작업 총괄 · 11/30 마감 3건 결재 대기 · 납품영업 순서 결정',
     desc: '회장님과 피비서가 하루의 방향을 정하고 브리핑을 준비하는 층이에요. 모든 보고는 이 층에서 마무리됩니다.'
   },
   {
     id: 3, name: '핵심 실무·개발실', color: '#4d6d97',
     grad: 'linear-gradient(160deg,#5f83b4,#3d5b86)', icon: '🔧', members: ['chief', 'grok'],
     roles: '웹앱·자동화 개발 · 코드 리뷰',
-    focus: 'DW AI 오피스 v20 배포 · 오늘 실적 현황판 반영 완료',
+    focus: 'DW AI 오피스 v21 배포 · 납품영업 탭 추가 완료',
     desc: '클부장과 그록 차장이 웹앱과 자동화를 만들고 코드를 검토하는 층이에요. 배포도 여기서 끝납니다.'
   },
   {
     id: 2, name: '전략 검수실', color: '#5b9a7c',
     grad: 'linear-gradient(160deg,#69a98a,#478569)', icon: '🧭', members: ['ji', 'gem'],
     roles: '리서치 · 교차 검증 · 전략 문서',
-    focus: '티스토리 SEO 4개 카테고리 · 수익화 구조 설계 완료',
+    focus: '납품 후보지 46곳 조사 · 단체간식 제안서 완성',
     desc: '지과장과 제미대리가 자료를 모으고 교차 검증해 전략으로 정리하는 층이에요. 일정과 가족 관리도 함께 봅니다.'
   },
   {
     id: 1, name: '현장 실행·응모실', color: '#6f9a52',
     grad: 'linear-gradient(160deg,#82ab63,#5d8642)', icon: '☕', members: ['ju', 'sa', 'intern'],
     roles: '현장 실행 · 카드 응모 · 리뷰',
-    focus: '네이버·티스토리 6편 발행 · 카드 응모 8건 · 쿠팡 리뷰 25건 완료',
+    focus: '스레드 3편·댓글 소통 · 네이버·티스토리 6편 발행 · 카드 응모·리뷰 완료',
     desc: '피주임·피사원·피인턴이 실제 응모와 현장 실행을 맡는 층이에요. 기록된 응모만 여기에 집계됩니다.'
   }
 ];
@@ -1656,6 +1770,24 @@ const usageAll = () => {
 /* 배포·검증 로그로 확인한 사실만 넣었습니다. 진행 중인 일은 멤버의 '지금 하는 일'과 '확인 대기'에 적혔습니다. */
 const SEED_DATE = '2026-11-29';
 const SEED_ACTS = [
+  { id: 's22', ico: '🚀', owner: 'chief', t: '2026-11-29T17:20:00+09:00',
+    what: 'DW AI 오피스 v21 배포 · 납품영업 탭·최신 현황 반영' },
+  { id: 's23', ico: '🖼', owner: 'gem', t: '2026-11-29T17:12:00+09:00',
+    what: '단체간식 제안서 PNG·PDF 제작 (1인 5,000원 · 최소 30세트 · 30세트 150,000원~)' },
+  { id: 's24', ico: '🔍', owner: 'ji', t: '2026-11-29T16:33:00+09:00',
+    what: '안양·평촌 보험사·오피스 납품 후보지 46곳(지점 60여 개) 조사' },
+  { id: 's25', ico: '⏰', owner: 'piseo', t: '2026-11-29T15:10:00+09:00',
+    what: '매일 루틴 확정 — 08:15 스레드 초안 / 09:00 네이버 3편 / 10:00 티스토리 1~2편 / 매시간 댓글·하트·맞팔' },
+  { id: 's26', ico: '❤️', owner: 'intern', t: '2026-11-29T14:40:00+09:00',
+    what: '스레드 홍보용 하트 5건' },
+  { id: 's27', ico: '💬', owner: 'intern', t: '2026-11-29T14:27:00+09:00',
+    what: '스레드 댓글 하트·답글 · 작성자 6명 맞팔·답방 (457→458 등)' },
+  { id: 's28', ico: '🗓', owner: 'ju', t: '2026-11-29T14:26:00+09:00',
+    what: '스레드 프로필 일요일 휴무 반영 (영업시간 수정)' },
+  { id: 's29', ico: '🧵', owner: 'ju', t: '2026-11-29T14:22:00+09:00',
+    what: '스레드 3편 게시 (DgUDw7Xmlc6 · DgUD_kiGvYK · DgUESpKGmr2)' },
+  { id: 's30', ico: '🔑', owner: 'ju', t: '2026-11-29T14:05:00+09:00',
+    what: '스레드(@d0n9w0n_yan9) 로그인 복구 · 게시 준비' },
   { id: 's01', ico: '🚀', owner: 'chief', t: '2026-11-29T13:52:00+09:00',
     what: 'DW AI 오피스 v20 배포 · 오늘 실적 현황판 반영' },
   { id: 's02', ico: '🛒', owner: 'intern', t: '2026-11-29T13:49:00+09:00',
@@ -1731,17 +1863,263 @@ const PENDING = [
 
 /* 정기 스케줄 */
 const SCHEDULES = [
+  { name: '스레드 피크타임 글 초안', at: '매일 08:15', on: true, note: '오전 피크타임 게시용 초안 · 게시는 확인 후' },
   { name: '네이버 블로그 초안 3편', at: '매일 09:00', on: true, note: '☆율스 베이커리 임시저장 + 사진 첨부 · 발행은 결재 후' },
-  { name: '네이버 리뷰 답글 초안', at: '매일', on: false, note: '일시정지 · 손님 리뷰 답글 초안' }
+  { name: '티스토리 수익형 초안', at: '매일 10:00', on: true, note: '수익형 글 1~2편 초안 · 키워드·광고 위치 정리' },
+  { name: '스레드 댓글·하트·맞팔 답방', at: '1시간마다', on: true, note: '내 글 댓글 답글·하트 + 작성자 맞팔·답방' },
+  { name: '네이버 리뷰 답글 초안', at: '일시정지', on: false, note: '손님 리뷰 답글 초안 · 다시 켤 때 재개' }
 ];
 
+/* v21: 저장 키를 새로 올리되, 이전 버전에 남은 기록은 그대로 옮겨 옵니다 */
+function migrateLegacy() {
+  const from = 'dw.office.v20.';
+  ['theme', 'style', 'motion', 'acts', 'entries', 'events', 'bookings', 'revenue', 'usage', 'usageDate'].forEach(k => {
+    try {
+      if (localStorage.getItem(NS + k) !== null) return;
+      const raw = localStorage.getItem(from + k);
+      if (raw !== null) localStorage.setItem(NS + k, raw);
+    } catch (e) { /* file:// or private mode */ }
+  });
+}
+
 function seedRealWork() {
-  if (db.get('seed20', false)) return;
-  db.set('seed20', true);
-  if (acts().length === 0) db.set('acts', SEED_ACTS.slice());
+  migrateLegacy();
+  if (db.get('seed21', false)) return;
+  db.set('seed21', true);
+  /* 새로 끝난 일은 id로만 덧붙입니다 (직접 남긴 기록은 그대로) */
+  const have = new Set(acts().map(a => a.id));
+  const merged = acts().concat(SEED_ACTS.filter(a => !have.has(a.id)));
+  merged.sort((a, b) => String(b.t).localeCompare(String(a.t)));
+  db.set('acts', merged);
   if (entries().length === 0) db.set('entries', SEED_ENTRIES.slice());
   if (events().length === 0) db.set('events', SEED_EVENTS.slice());
 }
+
+/* ================= B2B 납품 후보지 (2026-11-29 조사) ================= */
+/* 지도(카카오·구글) 장소 확인 + 생명보험협회 GA 공시(2026-06-30) 교차 확인. 층·번호는 방문 전 전화 확인 권장. */
+const B2B_GROUPS = [
+  {
+    icon: '🏠', title: '0순위 · 우리 건물', meta: '더에이치타워 919 · 도보 0분', open: true,
+    items: [
+      { n: '스카이블루에셋 안양사업본부', tag: '6·7층',
+        addr: '벌말로 80 · 606–610 · 708–710호',
+        note: '같은 건물 입주 GA — 엘리베이터로 바로 인사. 건물 전체 층별 단체간식 제안 가능',
+        tels: [{ n: '스카이블루에셋', t: '031-348-5900' }],
+        map: 'http://place.map.kakao.com/1034661281' }
+    ]
+  },
+  {
+    icon: '🚶', title: '도보권', meta: '반경 1.2km · 도보 4~19분 · 13곳', open: true,
+    items: [
+      { n: '평촌역 하이필드 지식산업센터', tag: '도보 4분',
+        addr: '벌말로 66 · 0.3km',
+        note: '더베스트금융서비스 경기남부 2층 206호 · IT기업 다수',
+        tels: [{ t: '031-8084-9731' }], map: 'http://place.map.kakao.com/1168768544' },
+      { n: '인덕원 디지털엠파이어 B동', tag: '도보 7분',
+        addr: '시민대로 383 · 0.5km',
+        note: '우리인슈맨라이프 본사 203호(64명) · 한화피플라이프 가람 406호(59명)',
+        tels: [{ n: '우리인슈맨라이프', t: '1566-7800' }, { n: '한화피플라이프 가람', t: '02-2229-4774' }],
+        map: 'http://place.map.kakao.com/18224553' },
+      { n: '인덕원 디지털엠파이어 A동', tag: '도보 7분',
+        addr: '시민대로 387 · 0.5km',
+        note: '우리인슈맨라이프 노블레스 604호(27명) · 벤처지점 1203호(38명)',
+        tels: [{ n: '우리인슈맨라이프', t: '031-8033-8800' }, { n: '벤처지점', t: '070-4107-6161' }],
+        map: 'http://place.map.kakao.com/18224552' },
+      { n: '평촌스마트베이', tag: '도보 9분',
+        addr: '벌말로 123 · 0.5km',
+        note: '케이지에이에셋 VIP A동 908호 · 마이금융파트너 소풍 A동 701호(15명) · 아이리치',
+        tels: [{ t: '031-8069-2034' }] },
+      { n: '문화스마트빌딩', tag: '도보 7분',
+        addr: '흥안대로427번길 72 · 0.5km',
+        note: '프라임에셋 안양5지점 6층(34명)',
+        tels: [{ t: '031-344-0183' }] },
+      { n: '평촌오비즈타워', tag: '도보 10분',
+        addr: '벌말로 126 · 0.7km',
+        note: '푸른신호등 안양지점 1510호(10명)',
+        tels: [{ t: '031-445-0629' }], map: 'http://place.map.kakao.com/954361663' },
+      { n: '인덕원어반플렉스 지식산업센터', tag: '도보 10분',
+        addr: '시민대로393번길 9 · 0.6km',
+        note: '입주사 미공개 — 건물 단위 영업 대상' },
+      { n: '성지스타위드 지식산업센터', tag: '도보 10분',
+        addr: '흥안대로427번길 38 · 0.7km',
+        note: '입주사 미공개 — 건물 단위 영업 대상' },
+      { n: '평촌디지털엠파이어', tag: '도보 12분',
+        addr: '흥안대로427번길 16 · 0.8km',
+        note: '지식산업센터 — 건물 단위 영업 대상' },
+      { n: '금강스마트빌딩', tag: '도보 9분',
+        addr: '시민대로 311 · 0.5km',
+        note: '사무용 빌딩 · 1층 스타벅스 · 다층 사무실',
+        map: 'http://place.map.kakao.com/26825420' },
+      { n: '한솔센트럴파크 III', tag: '도보 11분',
+        addr: '시민대로 297 · 0.7km',
+        note: '오피스텔 + 사무실 혼합',
+        tels: [{ t: '031-388-5911' }], map: 'http://place.map.kakao.com/11212933' },
+      { n: '서현빌딩', tag: '도보 18분',
+        addr: '흥안대로 500 · 1.0km',
+        note: '프라임에셋 안양3지점 7층 701호',
+        tels: [{ t: '031-426-8808' }] },
+      { n: '아이퍼스트타워', tag: '도보 19분',
+        addr: '흥안대로 519 · 1.2km',
+        note: 'ES비즈니스센터 안덕원점 6층 601호 — 소기업 다수',
+        tels: [{ t: '031-426-8881' }] }
+    ]
+  },
+  {
+    icon: '🏢', title: '한화생명빌딩', meta: '차 8분 · 1.8km · 11개 지점 설계사 515명', open: false,
+    items: [
+      { n: '한화생명금융서비스 안양지점', tag: '3층 · 56명', addr: '시민대로 210', note: '대표 창구 — 여기서 층별 소개 받기',
+        tels: [{ t: '031-476-9906' }] },
+      { n: '한화생명금융서비스 범계지점', tag: '5층 · 79명', addr: '시민대로 210', note: '5층에 관양지점과 함께',
+        tels: [{ t: '031-386-4134' }] },
+      { n: '한화생명금융서비스 관양지점', tag: '5층 · 36명', addr: '시민대로 210', note: '',
+        tels: [{ t: '031-449-3374' }] },
+      { n: '한화생명금융서비스 박달지점', tag: '6층 · 33명', addr: '시민대로 210', note: '6층에 포일지점과 함께',
+        tels: [{ t: '031-466-2124' }] },
+      { n: '한화생명금융서비스 포일지점', tag: '6층 · 35명', addr: '시민대로 210', note: '',
+        tels: [{ t: '031-384-7830' }] },
+      { n: '한화생명금융서비스 덕천지점', tag: '9층 · 62명', addr: '시민대로 210', note: '9층에 호계지점과 함께',
+        tels: [{ t: '031-445-5729' }] },
+      { n: '한화생명금융서비스 호계지점', tag: '9층 · 41명', addr: '시민대로 210', note: '',
+        tels: [{ t: '031-468-9277' }] },
+      { n: '한화생명금융서비스 산본지점', tag: '10층 · 54명', addr: '시민대로 210', note: '',
+        tels: [{ t: '031-386-8076' }] },
+      { n: '한화생명금융서비스 인덕원지점', tag: '11층 · 52명', addr: '시민대로 210', note: '11층에 흥안지점과 함께',
+        tels: [{ t: '031-381-4109' }] },
+      { n: '한화생명금융서비스 흥안지점', tag: '11층 · 31명', addr: '시민대로 210', note: '',
+        tels: [{ t: '031-468-8056' }] },
+      { n: '한화생명금융서비스 비산지점', tag: '13층 · 36명', addr: '시민대로 210', note: '같은 건물에 한화손해보험·한화생명 고객센터',
+        tels: [{ t: '031-476-7960' }, { n: '한화손해보험 안양', t: '031-381-5489' }, { n: '한화생명 평촌고객센터', t: '031-476-0842' }],
+        map: 'https://maps.google.com/?cid=15829327678533709976' }
+    ]
+  },
+  {
+    icon: '🏦', title: '안양금융센터 (AFC)', meta: '도보 16분·차 6분 · 1.0km · 20층 금융 오피스', open: false,
+    items: [
+      { n: '에이플러스에셋어드바이저 평촌사업단', tag: '14층 · 71명', addr: '시민대로 260',
+        note: '같은 14층에 안양사업단 46명',
+        tels: [{ n: '평촌사업단', t: '031-382-2119' }, { n: '안양사업단', t: '031-476-9836' }],
+        map: 'https://maps.google.com/?cid=8727783418410346177' },
+      { n: '지에이코리아 신채널지점', tag: '1301호 · 89명', addr: '시민대로 260',
+        note: '13층 단위로 GA 밀집',
+        tels: [{ t: '031-5177-1021' }] },
+      { n: '글로벌금융판매 · 삼성금융파트너스 · 아이에프에이', tag: '9·10·13층', addr: '시민대로 260',
+        note: '아이원파인 901 · 케이엘아이수도안양 1002 · 삼성금융파트너스 1308·1309·1311 · 아이에프에이 603',
+        map: 'https://maps.google.com/?cid=8727783418410346177' }
+    ]
+  },
+  {
+    icon: '🏙', title: '범계역 벨트', meta: '차 8~13분 · 시민대로 금융빌딩 밀집', open: false,
+    items: [
+      { n: 'G스퀘어', tag: '보험 6개 그룹', addr: '시민대로 180 · 롯데백화점 평촌점 건물군 · 2.6km',
+        note: 'KB손해보험 19·18층 · 현대해상 12·15층 · 교보생명 · 신한라이프 · 롯데손보 GA사업단',
+        tels: [{ n: 'KB손해보험 안양지점 19층', t: '031-380-9700' }, { n: '현대해상 안양지점 12층', t: '031-8086-5013' }, { n: '교보생명 평촌FP', t: '031-476-8860' }, { n: '롯데손보 GA사업단', t: '031-8030-0733' }],
+        map: 'http://place.map.kakao.com/27042186' },
+      { n: '에이플러스에셋어드바이저 인앤인', tag: '14층 · 101명', addr: 'G스퀘어 14층',
+        note: '한 층에서 100명 단위 — 단체 도시락 후보',
+        tels: [{ t: '031-347-7861' }] },
+      { n: '미래에셋금융서비스 안양지사', tag: '18층 · 31명', addr: 'G스퀘어 18층',
+        note: '', tels: [{ t: '031-340-7451' }] },
+      { n: '삼성생명 평촌타워', tag: '5~6개 지점', addr: '시민대로 181 · 1.9km',
+        note: '삼성생명 평촌지점 · 평촌플라자(고객센터) · 안양평촌지역단 · 평촌TC · 평촌타워지점 — 지점 회식·고객 감사 선물 수요',
+        tels: [{ n: '삼성생명 평촌지점', t: '031-476-3893' }, { n: '평촌플라자', t: '1588-3114' }, { n: '안양평촌지역단', t: '031-442-7779' }, { n: '평촌TC지점', t: '031-476-6177' }],
+        map: 'http://place.map.kakao.com/8352635' },
+      { n: '시민대로 199 (BYC·신한방빌딩)', tag: 'GA 10곳 이상', addr: '시민대로 199 · 1.8km',
+        note: '삼성화재 안양지역단 · 삼성생명금융서비스 9층 · 한화피플라이프 9·11·12층 4곳 · 지에이스타 네프 10층(63명) · 리더스에셋 3곳',
+        tels: [{ n: '삼성화재 안양지역단', t: '031-478-7600' }, { n: '피플라이프', t: '031-381-4712' }, { n: '지에이스타 네프', t: '031-441-6912' }] },
+      { n: '시민대로 187 (안양건설타워)', tag: 'GA 밀집', addr: '시민대로 187 · 1.8km',
+        note: '글로벌금융판매 5곳(805·806·807·906·907·1105·1312) · 케이지에이에셋 3곳 · 인카금융서비스 범계 1004 · 케이엠아이에셋 706',
+        tels: [{ t: '031-384-4205' }, { t: '031-440-9420' }, { t: '031-8091-2307' }],
+        map: 'http://place.map.kakao.com/8000874' },
+      { n: '시민대로 167 (안양벤처텔)', tag: '808호 · 243명', addr: '시민대로 167 · 1.8km',
+        note: '글로벌금융판매 프리원안양 808호 — 안양 단일 사무실 최대급 · 아이원 901(43명) · 인슈프라자 1202',
+        tels: [{ n: '프리원안양 808', t: '031-441-1582' }, { t: '031-347-4460' }, { t: '031-386-3043' }],
+        map: 'http://place.map.kakao.com/1461950385' },
+      { n: '시민대로 161 (안양무역센터)', tag: 'GA 다수', addr: '시민대로 161',
+        note: '지에이코리아 경기안양 3층(35명) · 에이원금융판매 1503 · 지에이스타 평촌 511 · 아이에프에이 1302–1304',
+        tels: [{ t: '031-385-8277' }, { t: '031-388-2785' }] },
+      { n: '시민대로 202 (메리츠화재빌딩)', tag: '4개 지점', addr: '시민대로 202',
+        note: '메리츠화재 안양 · 안양비전 · 안양소망 · 안양드림TC 한 건물',
+        tels: [{ t: '031-380-3200' }, { t: '031-380-8831' }, { t: '031-380-8990' }],
+        map: 'http://place.map.kakao.com/1519945640' },
+      { n: '시민대로 194 (흥국생명빌딩)', tag: '3곳', addr: '시민대로 194',
+        note: '흥국화재 안양TFC · 흥국생명 평촌지점 · 에이치케이금융파트너스 평촌 7층(34명)',
+        tels: [{ t: '031-469-2686' }, { t: '031-384-3785' }],
+        map: 'http://place.map.kakao.com/1431912420' },
+      { n: '시민대로 171 (금강벤처텔)', tag: '3곳', addr: '시민대로 171',
+        note: '한국보험금융 씨에스안양 409·씨에스경기 1005 · 엠금융서비스 우리다모아 1108 · 스마트안양라인 1502',
+        tels: [{ t: '031-382-5230' }],
+        map: 'http://place.map.kakao.com/476755964' },
+      { n: '시민대로 132 (삼오빌딩)', tag: '5층 · 40명', addr: '시민대로 132',
+        note: '삼성화재금융서비스 안양 5층', tels: [{ t: '031-477-8472' }] },
+      { n: '시민대로 206 (미래에셋생명 안양지점)', tag: '범계동', addr: '시민대로 206',
+        note: '미래에셋생명 안양지점', tels: [{ t: '031-468-0216' }] },
+      { n: '시민대로 214 (다운타운빌딩)', tag: '402호 · 36명', addr: '시민대로 214',
+        note: '영진에셋 안양 402호', tels: [{ t: '031-689-4045' }] },
+      { n: '신한라이프 평촌지점', tag: '도보 14분', addr: '시민대로 278 · 0.9km',
+        note: '평촌역 사거리 쪽 — 도보로도 가능',
+        tels: [{ t: '031-389-7451' }], map: 'http://place.map.kakao.com/12152768' },
+      { n: '동우베스티움타워', tag: '도보 14분', addr: '시민대로 281',
+        note: '메리츠화재 안양1본부4지점 · 글로벌금융판매 드림평촌 209호 · 케이에스두레청아 1208',
+        tels: [{ t: '031-388-7715' }] },
+      { n: '아크로팰리스', tag: '204호', addr: '시민대로 267 · 1.0km',
+        note: '지에이스타금융서비스 안양지점', tels: [{ t: '1599-1077' }] },
+      { n: '인슈코아 케이원경기', tag: '301호 · 38명', addr: '시민대로 280',
+        note: '인슈코아 설계사 38명', tels: [{ t: '031-384-1904' }] },
+      { n: '평촌푸르지오 센트럴파크', tag: '234호', addr: '시민대로 252 · 1.1km',
+        note: '엠금융서비스 안양지점', tels: [{ t: '031-383-6589' }] },
+      { n: '평촌아크로타워', tag: '707호 · 52명', addr: '시민대로 230 · 1.4km',
+        note: '글로벌금융판매 피알 B동 707·708호 · 케이엠아이에셋 포인트 6층 · 인카금융서비스 해담',
+        tels: [{ n: '피알', t: '031-478-9330' }, { n: '피플라이프 평촌범계', t: '031-388-2647' }],
+        map: 'http://place.map.kakao.com/7819051' },
+      { n: '안양시청', tag: '부서 단위', addr: '시민대로 235 · 1.3km',
+        note: '부서·구내식당 단위 간식 수요 — 공문·계약 절차 확인',
+        tels: [{ t: '031-8045-7000' }], map: 'http://place.map.kakao.com/11560755' }
+    ]
+  },
+  {
+    icon: '🚗', title: '인덕원역 · IT밸리', meta: '차 5~12분 · 사무실 단위 영업', open: false,
+    items: [
+      { n: '동안타워', tag: '5층 · 72명', addr: '부림로 164 · 차 6분',
+        note: '인카금융서비스 안양지점 5층 · 스카이블루에셋 안양비전 2층',
+        tels: [{ n: '인카금융서비스', t: '031-399-6164' }, { n: '스카이블루에셋', t: '031-342-4552' }] },
+      { n: '운용빌딩', tag: 'GA 2곳', addr: '흥안대로 509 · 차 5분',
+        note: '지에이코리아 안양인덕원 601호(23명) · 지에이코리아 안양 301호(27명)',
+        tels: [{ t: '031-426-9363' }, { t: '031-416-9363' }] },
+      { n: '현대해상 안양평촌점', tag: '보험사', addr: '관악대로 395 · 차 5분',
+        note: '현대해상 지점', tels: [{ t: '031-421-4200' }] },
+      { n: '청용빌딩', tag: '7층 · 20명', addr: '부림로 188 · 차 6분',
+        note: '영진에셋 평촌(20명)', tels: [{ t: '031-689-3196' }] },
+      { n: '인덕원 IT밸리', tag: '차 12분', addr: '의왕시 이미로 40 A동 · 3.5km',
+        note: 'IT·제조 사무실 밀집 — 지점보다 사무실 단위 정기 간식' }
+    ]
+  },
+  {
+    icon: '🗺', title: '참고 · 만안구 안양로 축', meta: '차 19분 · 시내 나갈 때 묶어서', open: false,
+    items: [
+      { n: '계양빌딩 (안양로 119)', tag: '4개 지점', addr: '안양로 119',
+        note: 'DB손해보험 안양·평촌·만안드림·명학·의왕 / 동양생명 안양·경기·새중앙 (4층)',
+        tels: [{ t: '031-463-6120' }, { t: '031-441-1183' }] },
+      { n: '안양로 331', tag: 'FP 3곳', addr: '안양로 331',
+        note: '교보생명 안양미래FP·벽산FP·인덕원FP', tels: [{ t: '031-448-2298' }, { t: '031-442-0215' }] },
+      { n: 'NH농협생명 안양지점', tag: '보험사', addr: '만안로 217',
+        note: '', tels: [{ t: '031-468-2513' }] },
+      { n: '대한보험금융 본점', tag: '설계사 90명', addr: '만안로 35',
+        note: '단일 지점 90명', tels: [{ t: '031-441-0262' }] }
+    ]
+  }
+];
+
+/* 규모 큰 순 — 먼저 걸어볼 번호 */
+const B2B_HOT = [
+  { n: '한화생명금융서비스 범계지점', note: '한화생명빌딩 5층 · 79명', tel: '031-386-4134' },
+  { n: '한화생명금융서비스 덕천지점', note: '한화생명빌딩 9층 · 62명', tel: '031-445-5729' },
+  { n: '한화생명금융서비스 안양지점', note: '한화생명빌딩 3층 · 56명 · 대표 창구', tel: '031-476-9906' },
+  { n: '글로벌금융판매 프리원안양', note: '안양벤처텔 808호 · 243명', tel: '031-441-1582' },
+  { n: '에이플러스에셋어드바이저 인앤인', note: 'G스퀘어 14층 · 101명', tel: '031-347-7861' },
+  { n: '지에이코리아 신채널지점', note: 'AFC 1301호 · 89명', tel: '031-5177-1021' },
+  { n: '인카금융서비스 안양지점', note: '동안타워 5층 · 72명', tel: '031-399-6164' },
+  { n: '우리인슈맨라이프 본사', note: '디지털엠파이어 B동 203호 · 64명 · 도보 7분', tel: '1566-7800' }
+];
 
 /* ================= toast ================= */
 let toastTimer = null;
@@ -2380,6 +2758,48 @@ function renderRevenue() {
     </div>`).join('') : '<div class="empty">추가한 수익 기록이 없어요.</div>';
 }
 
+/* ================= B2B render ================= */
+const telDigits = t => String(t || '').replace(/[^0-9+]/g, '');
+function b2bItemHtml(it) {
+  const tels = (it.tels || []).map(t => `
+      <a class="bi-btn call" href="tel:${telDigits(t.t)}"><span>${t.n || '전화'}</span><b>${t.t}</b></a>`).join('');
+  return `
+    <div class="b2b-item">
+      <div class="bi-head"><b>${it.n}</b>${it.tag ? `<span class="bi-tag">${it.tag}</span>` : ''}</div>
+      ${it.addr ? `<div class="bi-addr">${it.addr}</div>` : ''}
+      ${it.note ? `<div class="bi-note">${it.note}</div>` : ''}
+      <div class="bi-actions">
+        ${tels}
+        ${it.map ? `<a class="bi-btn link" href="${it.map}" target="_blank" rel="noopener noreferrer">지도 열기 ↗</a>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderB2B() {
+  const host = $('#b2bGroups');
+  if (host) {
+    host.innerHTML = B2B_GROUPS.map(g => `
+      <details class="b2b-group"${g.open ? ' open' : ''}>
+        <summary>
+          <span class="bg-ico" aria-hidden="true">${g.icon}</span>
+          <span class="bg-main"><b>${g.title}</b><span>${g.meta}</span></span>
+          <span class="bg-count">${g.items.length}곳</span>
+          <span class="bg-caret" aria-hidden="true">▼</span>
+        </summary>
+        <div class="b2b-list">${g.items.map(b2bItemHtml).join('')}</div>
+      </details>`).join('');
+  }
+  const hot = $('#b2bHot');
+  if (hot) {
+    hot.innerHTML = B2B_HOT.map(h => `
+      <div class="b2b-hot-row">
+        <span class="b2b-hot-star" aria-hidden="true">★</span>
+        <span class="b2b-hot-main"><b>${h.n}</b><span>${h.note}</span></span>
+        <a class="bi-btn call" href="tel:${telDigits(h.tel)}">📞 ${h.tel}</a>
+      </div>`).join('');
+  }
+}
+
 /* ================= tabs ================= */
 function switchTab(name) {
   $$('.tab').forEach(t => {
@@ -2396,6 +2816,7 @@ function switchTab(name) {
   if (name === 'limit') renderQuota();
   if (name === 'apply') renderApply();
   if (name === 'revenue') renderRevenue();
+  if (name === 'b2b') renderB2B();
 }
 
 /* ================= clock ================= */
@@ -2411,6 +2832,7 @@ function boot() {
   calMonth = now.getMonth();
   calSelected = isoOf(now);
 
+  migrateLegacy();
   applyTheme(db.get('theme', 'light'));
   applyStyle(db.get('style', 'basic'));
   applyMotion(db.get('motion', 'on') !== 'off');
@@ -2436,6 +2858,7 @@ function boot() {
   renderQuota();
   renderApply();
   renderRevenue();
+  renderB2B();
   tickClock();
   updateCounters();
 
