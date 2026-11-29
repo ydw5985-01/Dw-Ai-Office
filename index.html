@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f4f1">
 <meta name="description" content="DW AI 오피스 — 회장님 전용 AI 오피스 대시보드">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DW AI 오피스">
 <title>DW AI 오피스</title>
 <style>
 /* ============ base ============ */
@@ -725,7 +729,7 @@ main{display:block}
           <path d="M12 3.2c-3.1 0-5.4 2.3-5.4 5.4v3.1c0 .8-.3 1.6-.9 2.2l-1 1.1c-.6.7-.1 1.8.8 1.8h13c.9 0 1.4-1.1.8-1.8l-1-1.1c-.6-.6-.9-1.4-.9-2.2V8.6c0-3.1-2.3-5.4-5.4-5.4Z" fill="currentColor"/>
           <path d="M9.6 18.6a2.5 2.5 0 0 0 4.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <span class="badge" id="notifBadge">2</span>
+        <span class="badge is-hidden" id="notifBadge">0</span>
       </button>
       <button class="relay-btn" id="relayBtn"><span aria-hidden="true">⚡</span><span>릴레이</span></button>
       <button class="theme-btn" id="themeBtn" aria-label="다크 모드"><span id="themeIcon">🌙</span></button>
@@ -738,15 +742,15 @@ main{display:block}
     <section class="view is-active" data-view="map">
       <div class="card hero">
         <div class="hero-top">
-          <div class="live"><i></i>LIVE · DW 본부</div>
+          <div class="live"><i></i>DW 본부</div>
           <div class="time-badge"><span aria-hidden="true">🕐</span><span id="clockText">오전 9:53</span></div>
         </div>
         <h2 class="hero-title" id="heroTitle">4층 오피스</h2>
         <p class="hero-sub">층을 누르면 엘리베이터로 이동 · 캐릭터를 누르면 지금 하는 일을 알려줘요.</p>
         <div class="pills">
-          <span class="pill pill-green"><i></i>4개 층 가동</span>
-          <span class="pill pill-gray"><span class="emo" aria-hidden="true">👥</span>9명 ON</span>
-          <span class="pill pill-gray"><span class="emo" aria-hidden="true">🏢</span>전체 4개 층</span>
+          <span class="pill pill-gray"><span class="emo" aria-hidden="true">🏢</span>4개 층</span>
+          <span class="pill pill-gray"><span class="emo" aria-hidden="true">👥</span>멤버 9명</span>
+          <span class="pill pill-gray"><span class="emo" aria-hidden="true">📝</span>오늘 기록 <b id="heroToday">0</b>건</span>
         </div>
         <div class="member-line">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</div>
       </div>
@@ -795,8 +799,8 @@ main{display:block}
       <div class="floor-cards" id="floorCards"></div>
 
       <div class="foot">
-        <p>4개 층 · 멤버 9명 · 오늘 처리 <b id="footTotal">225</b>건 · 데이터는 이 기기에 저장됩니다</p>
-        <p class="v">DW AI 오피스 v17 ·</p>
+        <p>4개 층 · 멤버 9명 · 오늘 기록 <b id="footTotal">0</b>건 · 데이터는 이 기기에 저장됩니다</p>
+        <p class="v">DW AI 오피스 v18 · 실제 기록된 작업만 표시합니다</p>
         <p class="names">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</p>
       </div>
     </section>
@@ -805,7 +809,7 @@ main{display:block}
     <section class="view" data-view="meeting">
       <div class="view-head"><h2>회의실</h2><p>실시간 사용 현황 · 예약은 이 기기에 저장돼요</p></div>
       <div class="card">
-        <div class="row-title"><span>지금 회의실</span><span class="chip chip-green" id="roomCount">2 / 3 사용 중</span></div>
+        <div class="row-title"><span>지금 회의실</span><span class="chip chip-green" id="roomCount">0 / 3 사용 중</span></div>
         <div class="stack" id="roomList"></div>
       </div>
       <div class="card">
@@ -865,7 +869,7 @@ main{display:block}
         <div class="cal-grid" id="calGrid"></div>
       </div>
       <div class="card">
-        <div class="row-title"><span id="dayTitle">11월 29일 일요일</span><span class="chip chip-blue" id="dayCount">2건</span></div>
+        <div class="row-title"><span id="dayTitle">오늘</span><span class="chip chip-blue" id="dayCount">0건</span></div>
         <div class="stack" id="dayEvents"></div>
       </div>
       <div class="card">
@@ -885,10 +889,10 @@ main{display:block}
     <section class="view" data-view="limit">
       <div class="view-head"><h2>AI한도</h2><p>멤버별 일일 사용량 · 매일 자정 리셋</p></div>
       <div class="card quota-top">
-        <div class="quota-ring" id="quotaRing" style="--pct:56%"><b id="quotaPct">56%</b></div>
+        <div class="quota-ring" id="quotaRing" style="--pct:0%"><b id="quotaPct">0%</b></div>
         <div>
           <div class="kicker">오늘 전체 사용</div>
-          <div class="big" id="quotaNum">487 / 870</div>
+          <div class="big" id="quotaNum">0 / 870</div>
           <div class="muted" id="resetText">리셋까지 14시간 48분</div>
         </div>
       </div>
@@ -907,9 +911,23 @@ main{display:block}
       <div class="view-head"><h2>응모/당첨</h2><p>1F 실행팀이 처리한 응모 현황</p></div>
       <div class="stat3" id="applyStats"></div>
       <div class="card">
-        <div class="row-title"><span>오늘 자동 응모</span><span class="muted"><b id="applyToday">210</b>건</span></div>
-        <p class="hint">1F 3명이 1인 70건씩 처리합니다. 버튼을 누르면 3건이 추가되고 AI 한도도 함께 줄어요.</p>
-        <button class="btn primary wide" id="runApply">⚡ 자동 응모 3건 실행</button>
+        <div class="row-title"><span>응모 기록 추가</span><span class="muted">직접 입력</span></div>
+        <p class="hint">자동 실행은 없어요. 실제로 응모한 이벤트만 직접 기록하고, 결과가 나오면 목록에서 바꿔 주세요.</p>
+        <form id="applyForm" class="form-grid" autocomplete="off">
+          <label for="apTitle">이벤트<input id="apTitle" required maxlength="50" placeholder="예) 스타벅스 아메리카노 이벤트"></label>
+          <div class="two">
+            <label for="apChannel">채널<input id="apChannel" maxlength="20" placeholder="예) 카카오톡 채널"></label>
+            <label for="apDue">마감<input type="date" id="apDue"></label>
+          </div>
+          <label for="apStatus">결과
+            <select id="apStatus">
+              <option value="progress">진행 중</option>
+              <option value="win">당첨</option>
+              <option value="lose">미당첨</option>
+            </select>
+          </label>
+          <button class="btn primary wide" type="submit">＋ 응모 기록 추가</button>
+        </form>
       </div>
       <div class="card">
         <div class="row-title"><span>응모 목록</span><span class="muted" id="applyCountAll"></span></div>
@@ -921,17 +939,6 @@ main{display:block}
         </div>
         <div class="stack" id="applyList"></div>
       </div>
-      <div class="card">
-        <div class="row-title"><span>응모 추가</span><span class="muted">직접 기록</span></div>
-        <form id="applyForm" class="form-grid" autocomplete="off">
-          <label for="apTitle">이벤트<input id="apTitle" required maxlength="50" placeholder="예) 스타벅스 아메리카노 이벤트"></label>
-          <div class="two">
-            <label for="apChannel">채널<input id="apChannel" maxlength="20" placeholder="예) 카카오톡 채널"></label>
-            <label for="apDue">마감<input type="date" id="apDue"></label>
-          </div>
-          <button class="btn ghost" type="submit">목록에 추가</button>
-        </form>
-      </div>
     </section>
 
     <!-- ================= REVENUE ================= -->
@@ -939,10 +946,10 @@ main{display:block}
       <div class="view-head"><h2>수익화</h2><p>이번 달 수익과 파이프라인</p></div>
       <div class="card rev-hero">
         <div class="kicker">이번 달 수익</div>
-        <div class="rev-big" id="revMonth">₩1,284,000</div>
+        <div class="rev-big" id="revMonth">₩0</div>
         <div class="rev-badges" id="revBadges">
-          <span class="chip chip-green">오늘 +₩182,000</span>
-          <span class="chip">전월 대비 +18%</span>
+          <span class="chip chip-green">오늘 +₩0</span>
+          <span class="chip">기록 0건</span>
         </div>
       </div>
       <div class="card">
@@ -1023,7 +1030,7 @@ const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return 
 const root = document.documentElement;
 
 /* ================= storage ================= */
-const NS = 'dw.office.v17.';
+const NS = 'dw.office.v18.';
 const memStore = {};
 const db = {
   get(key, fallback) {
@@ -1259,87 +1266,52 @@ const MASCOT = {
 };
 
 /* ================= data ================= */
+/* 실제 기록만 표시합니다. 작업 상태·처리 건수·진행률은 모두 사용자가 남긴 기록에서 계산됩니다. */
 const MEMBERS = [
-  {
-    id: 'chairman', name: '회장님', role: '최종 의사결정', floor: 4, kind: 'tiger',
-    status: '승인 중', task: '4분기 전략 승인', eta: '11:00 수익화 리포트',
-    detail: '오전 8시 통합 브리핑을 마치고 4분기 투자 계획안을 승인하는 중이에요. 11시에 수익화 리포트를 확인합니다.',
-    progress: 72, done: 4, accuracy: 99, quotaUsed: 38, quotaLimit: 120, pos: { x: 71, y: 57 }
-  },
-  {
-    id: 'piseo', name: '피비서', role: '비서 · 일정 · 브리핑', floor: 4, kind: 'shiba',
-    status: '브리핑 정리', task: '08:00 통합 브리핑 · 일정 정리', eta: '10:30 미팅 자료',
-    detail: '아침 브리핑을 마치고 10시 30분 미팅 자료를 다듬고 있어요. 예약된 회의실과 내일 일정도 확인했습니다.',
-    progress: 64, done: 4, accuracy: 98, quotaUsed: 64, quotaLimit: 120, pos: { x: 27, y: 62 }
-  },
-  {
-    id: 'chief', name: '클부장', role: '개발 총괄', floor: 3, kind: 'lion',
-    status: '개발 중', task: '웹앱 · 자동화 개발', eta: '13:00 배포 후보',
-    detail: '응모 자동화 스크립트 v3를 개발하고 있어요. 오늘 안에 배포 후보까지 올리는 게 목표예요.',
-    progress: 72, done: 3, accuracy: 97, quotaUsed: 96, quotaLimit: 110, pos: { x: 32, y: 54 }
-  },
-  {
-    id: 'grok', name: '그록 차장', role: '코드 리뷰 · 동기화', floor: 3, kind: 'wolf',
-    status: '리뷰 중', task: '코드 리뷰 · GitHub 동기화', eta: '11:20 동기화 완료',
-    detail: '클부장이 올린 PR 3건을 리뷰하고 GitHub에 동기화하는 중이에요. 2건은 이미 승인했습니다.',
-    progress: 58, done: 2, accuracy: 96, quotaUsed: 88, quotaLimit: 100, pos: { x: 64, y: 60 }
-  },
-  {
-    id: 'ji', name: '지과장', role: '리서치 · 일정/가족 관리', floor: 2, kind: 'cat',
-    status: '리서치 중', task: '리서치 · 일정/가족 관리', eta: '14:00 리서치 공유',
-    detail: '이번 주 리서치 자료를 모으고 가족 일정을 정리하고 있어요. 저녁 약속도 캘린더에 넣어 뒀습니다.',
-    progress: 46, done: 1, accuracy: 95, quotaUsed: 58, quotaLimit: 90, pos: { x: 32, y: 55 }
-  },
-  {
-    id: 'gem', name: '제미대리', role: '교차 검증 · 전략 문서', floor: 2, kind: 'retr',
-    status: '검증 중', task: '교차 검증 · 전략 문서', eta: '15:00 초안 v3',
-    detail: '지과장의 리서치를 교차 검증해 전략 문서 초안 v2를 만들고 있어요. 출처 확인이 70% 끝났습니다.',
-    progress: 55, done: 1, accuracy: 97, quotaUsed: 52, quotaLimit: 90, pos: { x: 63, y: 62 }
-  },
-  {
-    id: 'ju', name: '피주임', role: '현장 실행 · 응모', floor: 1, kind: 'peng',
-    status: '응모 중', task: '1F 응모 실행 (70건)', eta: '12:30 70건 완료',
-    detail: '오늘 70건 중 48건 응모를 마쳤어요. 남은 22건은 마감이 가까운 순서로 처리합니다.',
-    progress: 69, done: 70, accuracy: 98, quotaUsed: 34, quotaLimit: 80, pos: { x: 19, y: 60 }
-  },
-  {
-    id: 'sa', name: '피사원', role: '응모 결과 입력', floor: 1, kind: 'rabbit',
-    status: '입력 중', task: '응모 결과 입력 · 70건', eta: '13:00 결과 보고',
-    detail: '당첨 결과 12건을 정리해 데이터를 입력하고 있어요. 새로 당첨된 3건은 4F로 보고할 예정입니다.',
-    progress: 62, done: 70, accuracy: 96, quotaUsed: 31, quotaLimit: 80, pos: { x: 46, y: 64 }
-  },
-  {
-    id: 'intern', name: '피인턴', role: '응모 리서치 보조', floor: 1, kind: 'puppy',
-    status: '리서치 중', task: '응모 리서치 보조 · 70건', eta: '12:00 목록 공유',
-    detail: '신규 응모처 5곳을 찾아 목록에 추가하고 있어요. 마감이 임박한 이벤트는 피주임에게 바로 넘깁니다.',
-    progress: 41, done: 70, accuracy: 94, quotaUsed: 26, quotaLimit: 80, pos: { x: 74, y: 60 }
-  }
+  { id: 'chairman', name: '회장님', role: '최종 의사결정', floor: 4, kind: 'tiger',
+    quotaLimit: 120, pos: { x: 71, y: 57 } },
+  { id: 'piseo', name: '피비서', role: '비서 · 일정 · 브리핑', floor: 4, kind: 'shiba',
+    quotaLimit: 120, pos: { x: 27, y: 62 } },
+  { id: 'chief', name: '클부장', role: '개발 총괄', floor: 3, kind: 'lion',
+    quotaLimit: 110, pos: { x: 32, y: 54 } },
+  { id: 'grok', name: '그록 차장', role: '코드 리뷰 · 동기화', floor: 3, kind: 'wolf',
+    quotaLimit: 100, pos: { x: 64, y: 60 } },
+  { id: 'ji', name: '지과장', role: '리서치 · 일정/가족 관리', floor: 2, kind: 'cat',
+    quotaLimit: 90, pos: { x: 32, y: 55 } },
+  { id: 'gem', name: '제미대리', role: '교차 검증 · 전략 문서', floor: 2, kind: 'retr',
+    quotaLimit: 90, pos: { x: 63, y: 62 } },
+  { id: 'ju', name: '피주임', role: '현장 실행 · 응모', floor: 1, kind: 'peng',
+    quotaLimit: 80, pos: { x: 19, y: 60 } },
+  { id: 'sa', name: '피사원', role: '응모 결과 입력', floor: 1, kind: 'rabbit',
+    quotaLimit: 80, pos: { x: 46, y: 64 } },
+  { id: 'intern', name: '피인턴', role: '응모 리서치 보조', floor: 1, kind: 'puppy',
+    quotaLimit: 80, pos: { x: 74, y: 60 } }
 ];
 
 const FLOORS = [
   {
     id: 4, name: '회장·비서 기획실', color: '#b8893c',
     grad: 'linear-gradient(160deg,#c79a4a,#a3762c)', icon: '🏛', members: ['chairman', 'piseo'],
-    preview: '최종 의사결정 · 08:00 통합 브리핑 · 04:...', total: 8,
+    roles: '최종 의사결정 · 일정 · 브리핑',
     desc: '회장님과 피비서가 하루의 방향을 정하고 브리핑을 준비하는 층이에요. 모든 보고는 이 층에서 마무리됩니다.'
   },
   {
     id: 3, name: '핵심 실무·개발실', color: '#4d6d97',
     grad: 'linear-gradient(160deg,#5f83b4,#3d5b86)', icon: '🔧', members: ['chief', 'grok'],
-    preview: '웹앱·자동화 개발 · 코드 리뷰·GitHub 동...', total: 5,
+    roles: '웹앱·자동화 개발 · 코드 리뷰',
     desc: '클부장과 그록 차장이 웹앱과 자동화를 만들고 코드를 검토하는 층이에요. 배포도 여기서 끝납니다.'
   },
   {
     id: 2, name: '전략 검수실', color: '#5b9a7c',
     grad: 'linear-gradient(160deg,#69a98a,#478569)', icon: '🧭', members: ['ji', 'gem'],
-    preview: '리서치·일정/가족 관리 · 교차 검증·전략 ...', total: 2,
+    roles: '리서치 · 교차 검증 · 전략 문서',
     desc: '지과장과 제미대리가 자료를 모으고 교차 검증해 전략으로 정리하는 층이에요. 일정과 가족 관리도 함께 봅니다.'
   },
   {
     id: 1, name: '현장 실행·응모실', color: '#6f9a52',
     grad: 'linear-gradient(160deg,#82ab63,#5d8642)', icon: '☕', members: ['ju', 'sa', 'intern'],
-    preview: '1인 하루 70건 응모 (1F 합산 210건/...', total: 210,
-    desc: '피주임·피사원·피인턴이 실제 응모와 현장 실행을 처리하는 층이에요. 하루 210건이 여기서 나옵니다.'
+    roles: '현장 실행 · 응모 기록',
+    desc: '피주임·피사원·피인턴이 실제 응모와 현장 실행을 맡는 층이에요. 기록된 응모만 여기에 집계됩니다.'
   }
 ];
 
@@ -1627,20 +1599,29 @@ const ROOM_SVG = {
   </svg>`
 };
 
-/* ================= live quantities ================= */
-const appliedCount = () => Number(db.get('applied', 210)) || 0;
-const usageAll = () => {
-  const fallback = {};
-  MEMBERS.forEach(m => { fallback[m.id] = m.quotaUsed; });
-  const saved = db.get('usage', fallback);
-  const out = {};
-  MEMBERS.forEach(m => { out[m.id] = Number(saved[m.id] ?? m.quotaUsed); });
-  return out;
+/* ================= actual records ================= */
+/* 모든 수치는 사용자가 이 기기에 남긴 실제 기록에서만 계산됩니다. 처음 상태는 전부 0입니다. */
+const todayIso = () => isoOf(new Date());
+const acts = () => {
+  const a = db.get('acts', []);
+  return Array.isArray(a) ? a : [];
 };
-const doneOf = m => (m.floor === 1 ? Math.round(appliedCount() / 3) : m.done);
-const totalProcessed = () => 15 + appliedCount();
+const todayActs = () => acts().filter(a => a.d === todayIso());
 const memberById = id => MEMBERS.find(m => m.id === id);
 const floorById = id => FLOORS.find(f => Number(f.id) === Number(id));
+const ownerName = id => { const m = memberById(id); return m ? m.name : '회장님'; };
+const processedToday = () => todayActs().length;
+const recordCountOf = id => todayActs().filter(a => a.owner === id).length;
+const floorRecordCount = id => todayActs().filter(a => {
+  const m = memberById(a.owner);
+  return m && Number(m.floor) === Number(id);
+}).length;
+const usageAll = () => {
+  const saved = db.get('usage', {}) || {};
+  const out = {};
+  MEMBERS.forEach(m => { out[m.id] = Number(saved[m.id] || 0); });
+  return out;
+};
 
 /* ================= toast ================= */
 let toastTimer = null;
@@ -1650,6 +1631,30 @@ function toast(msg) {
   t.classList.add('is-show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('is-show'), 2200);
+}
+
+/* ================= counters / activity ================= */
+function updateCounters() {
+  const n = nf(processedToday());
+  const ft = $('#footTotal');
+  if (ft) ft.textContent = n;
+  const ht = $('#heroToday');
+  if (ht) ht.textContent = n;
+  renderFloorCards();
+  renderNotifs();
+  const dv = $('[data-view="dashboard"]');
+  if (dv && dv.classList.contains('is-active')) renderDashboard();
+}
+
+function logAct(ico, what, owner) {
+  const now = new Date();
+  const list = acts();
+  list.unshift({
+    id: 'x' + now.getTime() + Math.random().toString(36).slice(2, 6),
+    ico, what, owner, d: isoOf(now), t: now.toISOString()
+  });
+  db.set('acts', list.slice(0, 80));
+  updateCounters();
 }
 
 /* ================= theme / style / motion ================= */
@@ -1683,7 +1688,7 @@ function renderBuilding() {
       <div class="corner" aria-hidden="true">${f.icon}</div>
       ${f.members.map((mid, i) => {
         const m = memberById(mid);
-        return `<button class="char" data-member="${m.id}" style="left:${m.pos.x}%;top:${m.pos.y}%;--d:${(i * 0.45).toFixed(2)}s" aria-label="${m.name} 지금 하는 일 보기">
+        return `<button class="char" data-member="${m.id}" style="left:${m.pos.x}%;top:${m.pos.y}%;--d:${(i * 0.45).toFixed(2)}s" aria-label="${m.name} 담당 역할 보기">
           ${MASCOT[m.kind]}<span class="nametag">${m.name}</span>
         </button>`;
       }).join('')}
@@ -1694,12 +1699,13 @@ function renderBuilding() {
 function renderFloorCards() {
   $('#floorCards').innerHTML = FLOORS.map(f => {
     const ms = f.members.map(memberById);
+    const n = floorRecordCount(f.id);
     return `<button class="floor-card" data-floorcard="${f.id}" aria-label="${f.id}층 ${f.name} 자세히">
       <span class="fc-badge" style="background:${f.grad}">${f.id}F</span>
       <span class="fc-main">
         <b>${f.name}</b>
         <span class="fc-members">${ms.map(m => m.name).join(' · ')}</span>
-        <span class="fc-preview">${f.preview}</span>
+        <span class="fc-preview">${n ? `오늘 기록 ${nf(n)}건` : `${f.roles} · 대기 중`}</span>
       </span>
       <span class="fc-side">
         <span class="avastack" aria-hidden="true">${ms.map(m => MASCOT[m.kind]).join('')}</span>
@@ -1797,7 +1803,11 @@ function openMember(id) {
   const m = memberById(id);
   if (!m) return;
   const f = floorById(m.floor);
-  const used = usageAll()[m.id];
+  const used = usageAll()[m.id] || 0;
+  const n = recordCountOf(m.id);
+  const note = n
+    ? `오늘 이 자리로 남긴 실제 기록이 ${nf(n)}건 있어요. 새 기록은 알림과 대시보드에 함께 쌓입니다.`
+    : '아직 연결된 실제 작업이 없어요. 실제 작업을 기록하면 여기에 표시됩니다.';
   openSheet(`
     <div class="sheet-head">
       <div class="big-avatar">${MASCOT[m.kind]}</div>
@@ -1809,21 +1819,19 @@ function openMember(id) {
       <button class="mini-btn" data-close aria-label="닫기">✕</button>
     </div>
     <div class="status-row">
-      <span class="pill pill-green"><i></i>${m.status}</span>
-      <span class="pill pill-gray">오늘 ${doneOf(m)}건 처리</span>
+      <span class="pill ${n ? 'pill-green' : 'pill-gray'}">${n ? '<i></i>기록 반영' : '대기 중'}</span>
+      <span class="pill pill-gray">오늘 ${nf(n)}건</span>
       <span class="pill pill-gray">${f.id}F</span>
     </div>
     <div class="task-box">
-      <div class="kicker">지금 하는 일</div>
-      <div class="task-title">${m.task}</div>
-      <p>${m.detail}</p>
-      <div class="bar"><i style="width:${m.progress}%"></i></div>
-      <div class="bar-label"><span>진행률 ${m.progress}%</span><span>${m.eta}</span></div>
+      <div class="kicker">${n ? '지금 하는 일' : '담당 역할'}</div>
+      <div class="task-title">${m.role}</div>
+      <p>${note}</p>
     </div>
     <div class="mini-grid">
-      <div><b>${doneOf(m)}</b><span>오늘 처리</span></div>
-      <div><b>${used}</b><span>AI 사용</span></div>
-      <div><b>${m.accuracy}%</b><span>정확도</span></div>
+      <div><b>${nf(n)}</b><span>오늘 기록</span></div>
+      <div><b>${nf(used)}</b><span>AI 사용</span></div>
+      <div><b>${nf(m.quotaLimit)}</b><span>일일 한도</span></div>
     </div>
     <div class="sheet-actions">
       <button class="btn primary" data-goto="${f.id}">${f.id}층으로 이동</button>
@@ -1835,7 +1843,7 @@ function openFloorSheet(id) {
   const f = floorById(id);
   if (!f) return;
   const ms = f.members.map(memberById);
-  const total = f.id === 1 ? appliedCount() : f.total;
+  const total = floorRecordCount(f.id);
   openSheet(`
     <div class="sheet-head">
       <div class="big-avatar" style="background:${f.grad};border:0">
@@ -1844,7 +1852,7 @@ function openFloorSheet(id) {
       <div class="grow">
         <div class="sheet-kicker">DW AI 오피스 · ${f.id}층</div>
         <h3>${f.name}</h3>
-        <div class="sub">${ms.length}명 근무 · 오늘 ${nf(total)}건</div>
+        <div class="sub">${ms.length}명 · 오늘 기록 ${nf(total)}건</div>
       </div>
       <button class="mini-btn" data-close aria-label="닫기">✕</button>
     </div>
@@ -1852,12 +1860,15 @@ function openFloorSheet(id) {
     <div class="sheet-section" style="margin-top:0">
       <h4>이 층의 멤버</h4>
       <div class="stack">
-        ${ms.map(m => `
+        ${ms.map(m => {
+          const n = recordCountOf(m.id);
+          return `
           <button class="lrow" data-member="${m.id}" style="text-align:left;width:100%">
             ${MASCOT[m.kind]}
-            <span class="lrow-main"><b>${m.name}</b><span>${m.status} · ${m.task}</span></span>
+            <span class="lrow-main"><b>${m.name}</b><span>${n ? `${m.role} · 오늘 ${nf(n)}건 기록` : `${m.role} · 대기 중`}</span></span>
             <span class="lrow-side"><span class="chev" aria-hidden="true">›</span></span>
-          </button>`).join('')}
+          </button>`;
+        }).join('')}
       </div>
     </div>
     <div class="sheet-actions" style="margin-top:16px">
@@ -1868,36 +1879,33 @@ function openFloorSheet(id) {
 
 function openRelay() {
   const order = ['intern', 'sa', 'ju', 'gem', 'ji', 'grok', 'chief', 'piseo', 'chairman'];
-  const times = ['08:05', '08:30', '08:55', '09:10', '09:25', '09:35', '09:40', '09:45', '10:00 예정'];
-  const nowIdx = 7;
-  const holder = memberById(order[nowIdx]);
+  const today = todayActs();
+  const done = order.filter(id => today.some(a => a.owner === id)).length;
   openSheet(`
     <div class="sheet-head">
       <div class="big-avatar" style="background:linear-gradient(160deg,#5b6f9c,#2c3b64);border:0">
         <span style="font-size:26px">⚡</span>
       </div>
       <div class="grow">
-        <div class="sheet-kicker">릴레이 · ${nowIdx + 1} / ${order.length} 단계</div>
+        <div class="sheet-kicker">릴레이 · 실제 기록 기준</div>
         <h3>릴레이 현황</h3>
-        <div class="sub">현재 바통 · ${holder.name}</div>
+        <div class="sub">오늘 기록이 있는 자리 ${done} / ${order.length}</div>
       </div>
       <button class="mini-btn" data-close aria-label="닫기">✕</button>
     </div>
     <div class="mini-grid" style="grid-template-columns:1fr 1fr 1fr">
-      <div><b>${nowIdx}</b><span>완료 단계</span></div>
-      <div><b>1</b><span>진행 중</span></div>
-      <div><b>${order.length - nowIdx - 1}</b><span>대기</span></div>
+      <div><b>${done}</b><span>기록 있음</span></div>
+      <div><b>${order.length - done}</b><span>대기</span></div>
+      <div><b>${today.length}</b><span>오늘 기록</span></div>
     </div>
     <div class="relay-list">
-      ${order.map((id, i) => {
+      ${order.map(id => {
         const m = memberById(id);
-        const state = i < nowIdx ? 'done' : i === nowIdx ? 'now' : 'wait';
-        const label = i < nowIdx ? '완료' : i === nowIdx ? '진행 중' : '대기';
-        return `<div class="relay-item ${state === 'now' ? 'now' : ''}">
+        const n = recordCountOf(id);
+        return `<div class="relay-item ${n ? 'now' : ''}">
           <span class="relay-av">${MASCOT[m.kind]}</span>
-          <span class="relay-main"><b>${m.name}</b><span>${m.task}</span></span>
-          <span class="relay-status ${state}">${label}</span>
-          <span class="tl-time" style="margin-top:6px">${times[i]}</span>
+          <span class="relay-main"><b>${m.name}</b><span>${m.role}</span></span>
+          <span class="relay-status ${n ? 'now' : 'wait'}">${n ? nf(n) + '건' : '대기'}</span>
         </div>`;
       }).join('')}
     </div>
@@ -1907,54 +1915,75 @@ function openRelay() {
 }
 
 /* ================= notifications ================= */
-const NOTIFS = [
-  { ico: '🎟️', title: '1F · 응모 210건 처리 완료', body: '피주임·피사원·피인턴이 오늘 210건을 마쳤어요.', time: '오전 9:41' },
-  { ico: '📋', title: '피비서 · 08:00 통합 브리핑', body: '회장님 아침 브리핑 자료가 준비됐어요.', time: '오전 8:00' }
-];
+function fmtTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit', hour12: true });
+}
 
 function renderNotifs() {
-  $('#notifList').innerHTML = NOTIFS.map(n => `
+  const list = acts().slice(0, 20);
+  $('#notifList').innerHTML = list.length ? list.map(n => `
     <div class="notif">
-      <div class="notif-ico">${n.ico}</div>
-      <div class="notif-main"><b>${n.title}</b><p>${n.body}</p><time>${n.time}</time></div>
-    </div>`).join('');
-  const read = !!db.get('notifRead', false);
+      <div class="notif-ico">${n.ico || '📝'}</div>
+      <div class="notif-main"><b>${n.what}</b><p>${ownerName(n.owner)} 기록</p><time>${fmtTime(n.t)}</time></div>
+    </div>`).join('') : '<div class="empty">아직 알림이 없어요. 실제 작업을 기록하면 여기에 쌓여요.</div>';
+  const seenAt = Number(db.get('notifSeenAt', 0)) || 0;
+  const unread = acts().filter(a => new Date(a.t).getTime() > seenAt).length;
   const badge = $('#notifBadge');
-  badge.textContent = '2';
-  badge.classList.toggle('is-hidden', read);
+  badge.textContent = String(unread);
+  badge.classList.toggle('is-hidden', unread === 0);
 }
 
 /* ================= meeting ================= */
 const MEETING_ROOMS = [
-  { id: 'r1', name: '대회의실', floor: '4F', cap: 8, busy: true, title: '4분기 전략 회의', who: '회장님 · 피비서', until: '10:30', left: 37 },
-  { id: 'r2', name: '집중 회의실 A', floor: '3F', cap: 4, busy: true, title: '코드 리뷰 싱크', who: '클부장 · 그록 차장', until: '10:10', left: 12 },
-  { id: 'r3', name: '브레인스토밍 룸', floor: '2F', cap: 6, busy: false, title: '', who: '', until: '', left: 0 }
+  { id: 'r1', name: '대회의실', floor: '4F', cap: 8 },
+  { id: 'r2', name: '집중 회의실 A', floor: '3F', cap: 4 },
+  { id: 'r3', name: '브레인스토밍 룸', floor: '2F', cap: 6 }
 ];
 
+const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const clockToMin = t => {
+  const parts = String(t || '0:0').split(':').map(Number);
+  return (parts[0] || 0) * 60 + (parts[1] || 0);
+};
+const minToClock = v => {
+  const h = Math.floor(v / 60) % 24;
+  const m = v % 60;
+  return `${pad(h)}:${pad(m)}`;
+};
+
 function bookings() {
-  let b = db.get('bookings', null);
-  if (!Array.isArray(b)) {
-    b = [{ id: 'b1', room: '대회의실', title: '월간 브리핑', date: isoOf(addDays(2)), time: '09:00', by: '피비서' }];
-    db.set('bookings', b);
-  }
-  return b;
+  const b = db.get('bookings', []);
+  return Array.isArray(b) ? b : [];
+}
+
+function busyFor(roomName) {
+  const today = todayIso();
+  const now = nowMin();
+  return bookings().find(b => b.room === roomName && b.date === today &&
+    clockToMin(b.time) <= now && now < clockToMin(b.time) + 60) || null;
 }
 
 function renderMeeting() {
-  const busy = MEETING_ROOMS.filter(r => r.busy).length;
+  const busy = MEETING_ROOMS.filter(r => busyFor(r.name)).length;
   $('#roomCount').textContent = `${busy} / ${MEETING_ROOMS.length} 사용 중`;
-  $('#roomList').innerHTML = MEETING_ROOMS.map(r => `
+  $('#roomList').innerHTML = MEETING_ROOMS.map(r => {
+    const b = busyFor(r.name);
+    const left = b ? Math.max(0, Math.round((clockToMin(b.time) + 60 - nowMin()) / 60 * 100)) : 0;
+    return `
     <div class="lrow">
       <div class="lrow-main">
         <b>${r.name} <span class="muted" style="font-weight:700">${r.floor} · ${r.cap}인</span></b>
-        <span>${r.busy ? `${r.title} · ${r.who}` : '지금 비어 있어요'}</span>
-        <div class="bar" style="margin-top:8px"><i style="width:${r.busy ? r.left : 0}%"></i></div>
+        <span>${b ? `${b.title} · ${b.by}` : '지금 비어 있어요'}</span>
+        <div class="bar" style="margin-top:8px"><i style="width:${left}%"></i></div>
       </div>
       <div class="lrow-side">
-        <span class="chip ${r.busy ? 'chip-gold' : 'chip-green'}">${r.busy ? r.until + '까지' : '예약 가능'}</span>
+        <span class="chip ${b ? 'chip-gold' : 'chip-green'}">${b ? minToClock(clockToMin(b.time) + 60) + '까지' : '예약 가능'}</span>
         <button class="btn mini ghost" data-book="${r.name}">예약</button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   const list = bookings().slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   $('#bookingCount').textContent = list.length + '건';
@@ -1971,70 +2000,56 @@ function renderMeeting() {
 }
 
 /* ================= dashboard ================= */
-const ACTIVITY = [
-  { t: '09:41', who: '피주임', what: '1F 응모 48건 완료 · 남은 22건 처리 중' },
-  { t: '09:33', who: '그록 차장', what: 'PR #231 코드 리뷰 승인' },
-  { t: '09:20', who: '피비서', what: '10:30 미팅 자료 공유' },
-  { t: '09:02', who: '제미대리', what: '전략 문서 초안 v2 저장' },
-  { t: '08:00', who: '피비서', what: '08:00 통합 브리핑 시작' }
-];
-
 function renderDashboard() {
-  const ap = appliedCount();
-  const total = totalProcessed();
+  const ap = entriesToday();
   const wins = entries().filter(e => e.status === 'win').length;
+  const added = revenueAdded();
+  const revToday = added.filter(r => r.date === todayIso()).reduce((s, r) => s + Number(r.amount || 0), 0);
+  const revMonth = BASE_MONTH + added.reduce((s, r) => s + Number(r.amount || 0), 0);
+  const active = MEMBERS.filter(m => recordCountOf(m.id) > 0).length;
   const kpis = [
-    { k: '오늘 처리', v: nf(total), s: '건', d: '지난 시간 대비 +18건' },
-    { k: '가동 멤버', v: '9', s: '명', d: '4개 층 전원 ON' },
+    { k: '오늘 기록', v: nf(processedToday()), s: '건', d: processedToday() ? '실제 기록 기준' : '아직 기록 없음' },
+    { k: '가동 멤버', v: nf(active), s: '명', d: `전체 ${MEMBERS.length}명 중` },
     { k: '오늘 응모', v: nf(ap), s: '건', d: `당첨 ${wins}건` },
-    { k: '오늘 수익', v: '₩182', s: '천', d: '어제보다 +12%' }
+    { k: '오늘 수익', v: won(revToday), s: '', d: `이번 달 ${won(revMonth)}` }
   ];
   $('#kpiGrid').innerHTML = kpis.map(x => `
     <div class="kpi"><div class="k">${x.k}</div><div class="v">${x.v}<small>${x.s}</small></div><div class="d">${x.d}</div></div>`).join('');
 
-  const totals = FLOORS.map(f => ({ f, n: f.id === 1 ? ap : f.total }));
+  const totals = FLOORS.map(f => ({ f, n: floorRecordCount(f.id) }));
   const max = Math.max(...totals.map(x => x.n), 1);
   $('#floorBars').innerHTML = totals.map(({ f, n }) => `
     <div class="bar-row"><span style="color:${f.color}">${f.id}F</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, n / max * 100)}%;background:linear-gradient(90deg,${f.color}aa,${f.color})"></div></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${n ? Math.max(4, n / max * 100) : 0}%;background:linear-gradient(90deg,${f.color}aa,${f.color})"></div></div>
       <em>${nf(n)}건</em></div>`).join('');
 
-  const rank = MEMBERS.map(m => ({ m, n: doneOf(m) })).sort((a, b) => b.n - a.n);
+  const rank = MEMBERS.map(m => ({ m, n: recordCountOf(m.id) })).sort((a, b) => b.n - a.n);
   const rmax = Math.max(...rank.map(r => r.n), 1);
   $('#leaderboard').innerHTML = rank.map(({ m, n }, i) => `
     <div class="lrow">
       ${MASCOT[m.kind]}
       <div class="lrow-main">
-        <b>${i + 1}. ${m.name} <span class="muted" style="font-weight:700">· ${m.status}</span></b>
-        <div class="bar-track" style="margin-top:7px"><div class="bar-fill" style="width:${Math.max(4, n / rmax * 100)}%"></div></div>
+        <b>${i + 1}. ${m.name} <span class="muted" style="font-weight:700">· ${n ? '기록 반영' : '대기 중'}</span></b>
+        <div class="bar-track" style="margin-top:7px"><div class="bar-fill" style="width:${n ? Math.max(4, n / rmax * 100) : 0}%"></div></div>
       </div>
-      <div class="lrow-side"><span class="chip ${i < 3 ? 'chip-blue' : ''}">${nf(n)}건</span></div>
+      <div class="lrow-side"><span class="chip ${n ? 'chip-blue' : ''}">${nf(n)}건</span></div>
     </div>`).join('');
 
-  $('#activityList').innerHTML = ACTIVITY.map(a => `
+  const today = todayActs();
+  $('#activityList').innerHTML = today.length ? today.map(a => `
     <div class="tl-row"><span class="tl-dot"></span>
-      <div class="tl-body"><b>${a.who}</b><span>${a.what}</span></div>
-      <span class="tl-time">${a.t}</span>
-    </div>`).join('');
+      <div class="tl-body"><b>${ownerName(a.owner)}</b><span>${a.what}</span></div>
+      <span class="tl-time">${fmtTime(a.t)}</span>
+    </div>`).join('') : '<div class="empty">아직 기록된 실제 작업이 없어요.</div>';
 }
 
 /* ================= calendar ================= */
 let calYear, calMonth, calSelected;
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
-function defaultEvents() {
-  return [
-    { id: 'e1', date: isoOf(addDays(-2)), time: '14:00', title: '수익화 리포트 정리' },
-    { id: 'e2', date: isoOf(addDays(0)), time: '10:00', title: '4분기 전략 승인' },
-    { id: 'e3', date: isoOf(addDays(0)), time: '18:00', title: '1F 응모 마감 · 210건' },
-    { id: 'e4', date: isoOf(addDays(2)), time: '09:00', title: '월간 통합 브리핑' },
-    { id: 'e5', date: isoOf(addDays(4)), time: '15:30', title: '회의실 예약 · 대회의실' }
-  ];
-}
 function events() {
-  let e = db.get('events', null);
-  if (!Array.isArray(e)) { e = defaultEvents(); db.set('events', e); }
-  return e;
+  const e = db.get('events', []);
+  return Array.isArray(e) ? e : [];
 }
 
 function renderCalendar() {
@@ -2043,7 +2058,7 @@ function renderCalendar() {
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const prevDays = new Date(calYear, calMonth, 0).getDate();
   const all = events();
-  const todayIso = isoOf(new Date());
+  const todayIsoStr = isoOf(new Date());
   const cells = [];
 
   for (let i = firstDow - 1; i >= 0; i--) {
@@ -2066,7 +2081,7 @@ function renderCalendar() {
     const cls = [
       'cal-day',
       c.dow === 0 ? 'sun' : '',
-      c.iso === todayIso ? 'today' : '',
+      c.iso === todayIsoStr ? 'today' : '',
       c.iso === calSelected ? 'sel' : ''
     ].filter(Boolean).join(' ');
     return `<button class="${cls}" data-day="${c.iso}">${c.day}
@@ -2090,21 +2105,21 @@ function renderQuota() {
   const u = usageAll();
   let used = 0, limit = 0;
   MEMBERS.forEach(m => { used += u[m.id] || 0; limit += m.quotaLimit; });
-  const pct = Math.min(100, Math.round(used / limit * 100));
+  const pct = limit ? Math.min(100, Math.round(used / limit * 100)) : 0;
   $('#quotaRing').style.setProperty('--pct', pct + '%');
   $('#quotaPct').textContent = pct + '%';
   $('#quotaNum').textContent = `${nf(used)} / ${nf(limit)}`;
   $('#resetText').textContent = '리셋까지 ' + resetLeft();
 
   $('#quotaList').innerHTML = MEMBERS.map(m => {
-    const p = Math.min(100, Math.round((u[m.id] || 0) / m.quotaLimit * 100));
+    const p = m.quotaLimit ? Math.min(100, Math.round((u[m.id] || 0) / m.quotaLimit * 100)) : 0;
     return `<div class="lrow">
       ${MASCOT[m.kind]}
       <div class="lrow-main">
         <b>${m.name} <span class="muted" style="font-weight:700">${m.floor}F</span></b>
-        <div class="bar-track" style="margin-top:7px"><div class="bar-fill" style="width:${Math.max(3, p)}%;background:${p > 85 ? 'linear-gradient(90deg,#e0a06a,#c9762f)' : 'linear-gradient(90deg,#7aa2e0,#3d63a8)'}"></div></div>
+        <div class="bar-track" style="margin-top:7px"><div class="bar-fill" style="width:${p ? Math.max(3, p) : 0}%;background:${p > 85 ? 'linear-gradient(90deg,#e0a06a,#c9762f)' : 'linear-gradient(90deg,#7aa2e0,#3d63a8)'}"></div></div>
       </div>
-      <div class="lrow-side"><span class="chip ${p > 85 ? 'chip-gold' : ''}">${u[m.id]}/${m.quotaLimit}</span></div>
+      <div class="lrow-side"><span class="chip ${p > 85 ? 'chip-gold' : ''}">${nf(u[m.id] || 0)}/${nf(m.quotaLimit)}</span></div>
     </div>`;
   }).join('');
 }
@@ -2119,23 +2134,11 @@ function resetLeft() {
 }
 
 /* ================= apply ================= */
-function defaultEntries() {
-  return [
-    { id: 'a1', title: '스타벅스 아메리카노 1,000명 이벤트', channel: '카카오톡 채널', due: isoOf(addDays(0)), status: 'progress' },
-    { id: 'a2', title: 'CU 모바일 상품권 5천원', channel: 'CU 앱', due: isoOf(addDays(0)), status: 'win' },
-    { id: 'a3', title: '올리브영 1만원 쿠폰', channel: '올리브영 앱', due: isoOf(addDays(1)), status: 'progress' },
-    { id: 'a4', title: '무신사 스탠다드 후드', channel: '인스타그램', due: isoOf(addDays(-1)), status: 'lose' },
-    { id: 'a5', title: 'GS25 3천원 금액권', channel: 'GS25 앱', due: isoOf(addDays(0)), status: 'win' },
-    { id: 'a6', title: '교보문고 베스트셀러 2권', channel: '이벤트 페이지', due: isoOf(addDays(2)), status: 'progress' },
-    { id: 'a7', title: '배달의민족 5천원 할인권', channel: '배민 앱', due: isoOf(addDays(1)), status: 'win' },
-    { id: 'a8', title: '이마트 24 스낵 세트', channel: '이마트 앱', due: isoOf(addDays(-2)), status: 'lose' }
-  ];
-}
 function entries() {
-  let e = db.get('entries', null);
-  if (!Array.isArray(e)) { e = defaultEntries(); db.set('entries', e); }
-  return e;
+  const e = db.get('entries', []);
+  return Array.isArray(e) ? e : [];
 }
+const entriesToday = () => entries().filter(e => e.d === todayIso()).length;
 let applyFilter = 'all';
 const STATUS_LABEL = { progress: '진행 중', win: '당첨', lose: '미당첨' };
 
@@ -2144,15 +2147,14 @@ function renderApply() {
   const wins = list.filter(e => e.status === 'win').length;
   const prog = list.filter(e => e.status === 'progress').length;
   $('#applyStats').innerHTML = [
-    { v: nf(appliedCount()), s: '오늘 응모' },
+    { v: nf(entriesToday()), s: '오늘 응모' },
     { v: nf(wins), s: '당첨' },
     { v: nf(prog), s: '진행 중' }
   ].map(x => `<div class="s"><b>${x.v}</b><span>${x.s}</span></div>`).join('');
-  $('#applyToday').textContent = nf(appliedCount());
 
   const shown = applyFilter === 'all' ? list : list.filter(e => e.status === applyFilter);
   $('#applyCountAll').textContent = `${shown.length} / ${list.length}건`;
-  $('#applyList').innerHTML = shown.length ? shown.map(e => `
+  $('#applyList').innerHTML = shown.length ? shown.slice().reverse().map(e => `
     <div class="lrow">
       <div class="lrow-main">
         <b>${e.title}</b>
@@ -2166,18 +2168,17 @@ function renderApply() {
           <button class="mini-btn" data-del-entry="${e.id}" aria-label="삭제">✕</button>
         </div>
       </div>
-    </div>`).join('') : '<div class="empty">해당 상태의 응모가 없어요.</div>';
+    </div>`).join('') : '<div class="empty">기록된 응모가 없어요. 위에서 첫 응모를 기록해 보세요.</div>';
 }
 
 /* ================= revenue ================= */
 const BASE_STREAMS = [
-  { name: '자동화 외주', amount: 620000, color: '#4a6cbd' },
-  { name: '응모 당첨', amount: 284000, color: '#5b9a7c' },
-  { name: '콘텐츠', amount: 238000, color: '#b8893c' },
-  { name: '앱 판매', amount: 142000, color: '#8a94a6' }
+  { name: '자동화 외주', amount: 0, color: '#4a6cbd' },
+  { name: '응모 당첨', amount: 0, color: '#5b9a7c' },
+  { name: '콘텐츠', amount: 0, color: '#b8893c' },
+  { name: '앱 판매', amount: 0, color: '#8a94a6' }
 ];
-const BASE_MONTH = 1284000;
-const CHART = [92, 148, 76, 210, 164, 120, 182];
+const BASE_MONTH = 0;
 
 function revenueAdded() {
   const r = db.get('revenue', []);
@@ -2188,32 +2189,42 @@ function renderRevenue() {
   const added = revenueAdded();
   const addedSum = added.reduce((s, x) => s + Number(x.amount || 0), 0);
   const month = BASE_MONTH + addedSum;
+  const todaySum = added.filter(r => r.date === todayIso()).reduce((s, r) => s + Number(r.amount || 0), 0);
   $('#revMonth').textContent = won(month);
-  $('#revBadges').innerHTML = `<span class="chip chip-green">오늘 +${won(182000 + addedSum)}</span><span class="chip">전월 대비 +18%</span>`;
+  $('#revBadges').innerHTML = `<span class="chip chip-green">오늘 +${won(todaySum)}</span><span class="chip">기록 ${added.length}건</span>`;
 
   const days = ['월', '화', '수', '목', '금', '토', '일'];
-  const recent = CHART.map((v, i) => ({ d: days[i], v }));
-  const max = Math.max(...CHART, 1);
-  $('#revChart').innerHTML = recent.map(x => `
+  const chart = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = addDays(-i);
+    const iso = isoOf(d);
+    const sum = added.filter(r => r.date === iso).reduce((s, r) => s + Number(r.amount || 0), 0);
+    chart.push({ d: days[(d.getDay() + 6) % 7], v: Math.round(sum / 1000) });
+  }
+  const maxV = Math.max(...chart.map(x => x.v), 1);
+  $('#revChart').innerHTML = chart.map(x => {
+    const h = x.v ? Math.max(6, Math.round(x.v / maxV * 100)) : 0;
+    return `
     <div class="col">
-      <div class="bar ${x.v === max ? 'hi' : ''}" style="height:${Math.round(x.v / max * 100)}%" title="${x.v}천원"></div>
+      <div class="bar ${x.v && x.v === maxV ? 'hi' : ''}" style="height:${h}%;min-height:${x.v ? 6 : 0}px" title="${nf(x.v)}천원"></div>
       <span class="lab">${x.d}</span>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   const sums = BASE_STREAMS.map(s => ({
     ...s,
     total: s.amount + added.filter(a => a.cat === s.name).reduce((x, a) => x + Number(a.amount || 0), 0)
-  }));
+  })).filter(s => s.total > 0);
   const grand = sums.reduce((s, x) => s + x.total, 0) || 1;
-  $('#revStreams').innerHTML = sums.map(s => `
+  $('#revStreams').innerHTML = sums.length ? sums.map(s => `
     <div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;margin-bottom:6px">
         <span>${s.name}</span><span class="muted">${won(s.total)} · ${Math.round(s.total / grand * 100)}%</span>
       </div>
       <div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, s.total / grand * 100)}%;background:${s.color}"></div></div>
-    </div>`).join('');
+    </div>`).join('') : '<div class="empty">아직 기록된 수익원이 없어요. 아래에서 수익을 기록해 보세요.</div>';
 
-  $('#revList').innerHTML = added.length ? added.map(r => `
+  $('#revList').innerHTML = added.length ? added.slice().reverse().map(r => `
     <div class="lrow">
       <div class="lrow-main"><b>${r.title}</b><span>${r.cat} · ${r.date.slice(5).replace('-', '/')}</span></div>
       <div class="lrow-side">
@@ -2258,15 +2269,14 @@ function boot() {
   applyStyle(db.get('style', 'basic'));
   applyMotion(db.get('motion', 'on') !== 'off');
 
-  /* daily usage reset */
-  const todayKey = isoOf(new Date());
-  const savedDate = db.get('usageDate', null);
-  const defaults = {};
-  MEMBERS.forEach(m => { defaults[m.id] = m.quotaUsed; });
-  const zeros = {};
-  MEMBERS.forEach(m => { zeros[m.id] = 0; });
-  if (!savedDate) { db.set('usageDate', todayKey); db.set('usage', defaults); }
-  else if (savedDate !== todayKey) { db.set('usageDate', todayKey); db.set('usage', zeros); }
+  /* daily usage reset — 실제 사용량만 집계되며 시작값은 0 */
+  const todayKey = todayIso();
+  if (db.get('usageDate', null) !== todayKey) {
+    const zeros = {};
+    MEMBERS.forEach(m => { zeros[m.id] = 0; });
+    db.set('usageDate', todayKey);
+    db.set('usage', zeros);
+  }
 
   renderBuilding();
   renderFloorCards();
@@ -2278,7 +2288,7 @@ function boot() {
   renderApply();
   renderRevenue();
   tickClock();
-  $('#footTotal').textContent = nf(totalProcessed());
+  updateCounters();
 
   $('#bkDate').value = isoOf(now);
   $('#apDue').value = isoOf(addDays(2));
@@ -2299,7 +2309,7 @@ $$('.seg-btn[data-style]').forEach(btn => btn.addEventListener('click', () => {
 
 $('#bellBtn').addEventListener('click', openDrawer);
 $('#readAllBtn').addEventListener('click', () => {
-  db.set('notifRead', true);
+  db.set('notifSeenAt', Date.now());
   renderNotifs();
   toast('알림을 모두 읽음으로 표시했어요');
 });
@@ -2395,6 +2405,7 @@ $('#eventForm').addEventListener('submit', e => {
   calSelected = date;
   const dd = new Date(date + 'T00:00:00');
   calYear = dd.getFullYear(); calMonth = dd.getMonth();
+  logAct('📅', `일정 · ${title}`, 'piseo');
   renderCalendar();
   toast('일정을 추가했어요');
 });
@@ -2419,6 +2430,7 @@ $('#bookingForm').addEventListener('submit', e => {
   list.push({ id: 'b' + Date.now(), room, title, date, time, by: '회장님' });
   db.set('bookings', list);
   $('#bkTitle').value = '';
+  logAct('💬', `회의실 예약 · ${room} ${date.slice(5).replace('-', '/')} ${time}`, 'piseo');
   renderMeeting();
   toast(`${room} 예약을 저장했어요`);
 });
@@ -2445,7 +2457,7 @@ $('#resetUsage').addEventListener('click', () => {
   db.set('usage', zeros);
   db.set('usageDate', isoOf(new Date()));
   renderQuota();
-  toast('오늘 사용량을 초기화했어요');
+  toast('오늘 기록된 사용량을 초기화했어요');
 });
 
 $('#applyFilters').addEventListener('click', e => {
@@ -2456,25 +2468,13 @@ $('#applyFilters').addEventListener('click', e => {
   renderApply();
 });
 
-$('#runApply').addEventListener('click', () => {
-  const next = appliedCount() + 3;
-  db.set('applied', next);
-  const u = usageAll();
-  ['ju', 'sa', 'intern'].forEach(id => {
-    const m = memberById(id);
-    u[id] = Math.min(m.quotaLimit, (u[id] || 0) + 1);
-  });
-  db.set('usage', u);
-  $('#footTotal').textContent = nf(totalProcessed());
-  renderApply();
-  toast('3건을 응모했어요 · 오늘 ' + nf(next) + '건');
-});
-
 $('#applyList').addEventListener('click', e => {
   const s = e.target.closest('[data-status]');
   if (s) {
     const list = entries().map(x => x.id === s.dataset.id ? { ...x, status: s.dataset.status } : x);
     db.set('entries', list);
+    const item = list.find(x => x.id === s.dataset.id);
+    logAct(s.dataset.status === 'win' ? '🏆' : '📄', `${item ? item.title : '응모'} · ${STATUS_LABEL[s.dataset.status]}`, 'sa');
     renderApply();
     toast(s.dataset.status === 'win' ? '당첨으로 기록했어요' : '미당첨으로 기록했어요');
     return;
@@ -2483,7 +2483,7 @@ $('#applyList').addEventListener('click', e => {
   if (d) {
     db.set('entries', entries().filter(x => x.id !== d.dataset.delEntry));
     renderApply();
-    toast('응모를 삭제했어요');
+    toast('응모 기록을 삭제했어요');
   }
 });
 
@@ -2491,19 +2491,22 @@ $('#applyForm').addEventListener('submit', e => {
   e.preventDefault();
   const title = $('#apTitle').value.trim();
   if (!title) { toast('이벤트 이름을 적어 주세요'); return; }
+  const status = $('#apStatus').value;
   const list = entries();
   list.push({
     id: 'a' + Date.now(),
     title,
     channel: $('#apChannel').value.trim() || '직접 입력',
     due: $('#apDue').value || isoOf(addDays(1)),
-    status: 'progress'
+    status,
+    d: todayIso()
   });
   db.set('entries', list);
   $('#apTitle').value = '';
   $('#apChannel').value = '';
+  logAct('🎟️', `응모 기록 · ${title}`, status === 'progress' ? 'ju' : 'sa');
   renderApply();
-  toast('응모 목록에 추가했어요');
+  toast('응모 기록을 추가했어요');
 });
 
 $('#revForm').addEventListener('submit', e => {
@@ -2516,6 +2519,7 @@ $('#revForm').addEventListener('submit', e => {
   db.set('revenue', list);
   $('#rvTitle').value = '';
   $('#rvAmount').value = '';
+  logAct('💰', `수익 · ${title} ${won(amount)}`, 'chairman');
   renderRevenue();
   toast('수익 ' + won(amount) + '을 기록했어요');
 });
