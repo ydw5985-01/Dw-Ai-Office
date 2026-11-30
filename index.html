@@ -2779,6 +2779,14 @@ function paintPickle(used) {
   const nx = nextResetAt();
   $('#pkNextAt').textContent = `${nx.getMonth() + 1}월 ${nx.getDate()}일 새벽 4시`;
 }
+/* 30초 간격 갱신용 — 저장된 값을 화면에서 입력 중인 값으로 덮어쓰지 않도록
+   새벽 4시 기준 날짜 키가 바뀌었을 때만 다시 그립니다. */
+function tickPickle() {
+  if (db.get('pkDay', null) !== dayKeyOf()) { renderPickle(); return; }
+  const left = $('#pkLeftTime'), nx = $('#pkNextAt');
+  if (left) left.textContent = resetLeft() + ' 남음';
+  if (nx) { const n = nextResetAt(); nx.textContent = `${n.getMonth() + 1}월 ${n.getDate()}일 새벽 4시`; }
+}
 function renderPickle() {
   const used = pkUsage();
   paintPickle(used);
@@ -3277,7 +3285,7 @@ setInterval(tickClock, 20000);
 setInterval(() => {
   if ($('[data-view="limit"]').classList.contains('is-active')) {
     $('#resetText').textContent = '리셋까지 ' + resetLeft();
-    renderPickle();
+    tickPickle();
   }
 }, 30000);
 
