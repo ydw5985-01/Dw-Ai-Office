@@ -530,6 +530,10 @@ main{display:block}
 [data-theme="dark"] .pk-num.used b{color:#a9c1e8}
 .pk-num.left b{color:#2f7d55}
 [data-theme="dark"] .pk-num.left b{color:#7fd3a6}
+.pk-num.left.caution b{color:#8f6a24}
+[data-theme="dark"] .pk-num.left.caution b{color:#dcb46f}
+.pk-num.left.warn b{color:#b2392f}
+[data-theme="dark"] .pk-num.left.warn b{color:#e58e84}
 .pk-reset{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink-3);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:12px;line-height:1.4}
 .pk-reset b{color:var(--ink-2);font-weight:800}
 .pk-row{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center}
@@ -994,7 +998,7 @@ main{display:block}
         </div>
         <div class="pk-nums">
           <div class="pk-num used"><div class="k">사용량</div><b id="pkUsedNum">0%</b></div>
-          <div class="pk-num left"><div class="k">남은 용량</div><b id="pkLeftNum">100%</b></div>
+          <div class="pk-num left" id="pkLeftBox"><div class="k">남은 용량</div><b id="pkLeftNum">100%</b></div>
         </div>
         <div class="pk-reset">
           <span>⏰ 다음 초기화까지 <b id="pkLeftTime">—</b></span>
@@ -2771,6 +2775,8 @@ function paintPickle(used) {
   }
   $('#pkUsedNum').textContent = u + '%';
   $('#pkLeftNum').textContent = left + '%';
+  const leftBox = $('#pkLeftBox');
+  if (leftBox) leftBox.className = 'pk-num left' + (left < 20 ? ' warn' : left < 50 ? ' caution' : '');
   const chip = $('#pkStatus');
   chip.textContent = tone.label;
   chip.className = 'chip ' + tone.cls;
