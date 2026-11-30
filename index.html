@@ -516,6 +516,36 @@ main{display:block}
 .kicker{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.2px}
 .big{font-size:23px;font-weight:900;letter-spacing:-.8px;margin:4px 0 4px}
 
+/* ============ 피클 일일 사용량 게이지 ============ */
+.pk-track{position:relative;height:26px;border-radius:14px;background:#eef0f5;overflow:hidden;box-shadow:inset 0 1px 3px rgba(16,20,38,.08)}
+[data-theme="dark"] .pk-track{background:#212938}
+.pk-fill{height:100%;width:0;border-radius:14px;background:linear-gradient(90deg,#7aa2e0,#3d63a8);transition:width .55s cubic-bezier(.3,.9,.3,1),background .35s}
+.pk-mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(16,20,38,.12)}
+[data-theme="dark"] .pk-mid{background:rgba(255,255,255,.12)}
+.pk-nums{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 10px}
+.pk-num{background:var(--card-2);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.pk-num .k{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.2px}
+.pk-num b{display:block;font-size:25px;font-weight:900;letter-spacing:-1.2px;line-height:1.1;margin-top:3px}
+.pk-num.used b{color:#2f4f8f}
+[data-theme="dark"] .pk-num.used b{color:#a9c1e8}
+.pk-num.left b{color:#2f7d55}
+[data-theme="dark"] .pk-num.left b{color:#7fd3a6}
+.pk-reset{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink-3);background:var(--input);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:12px;line-height:1.4}
+.pk-reset b{color:var(--ink-2);font-weight:800}
+.pk-row{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center}
+.form-grid input[type="range"]{
+  -webkit-appearance:none;appearance:none;background:transparent;border:0;box-shadow:none;
+  height:30px;min-height:0;padding:0;margin:0;width:100%;
+}
+.form-grid input[type="range"]:focus{outline:none}
+.form-grid input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#4a6cbd var(--pkp,0%),#e9ecf3 0)}
+.form-grid input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:2px solid #3d63a8;box-shadow:0 2px 6px rgba(23,30,53,.25)}
+.form-grid input[type="range"]::-moz-range-track{height:8px;border-radius:999px;background:#e9ecf3}
+.form-grid input[type="range"]::-moz-range-progress{height:8px;border-radius:999px;background:#4a6cbd}
+.form-grid input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #3d63a8}
+[data-theme="dark"] .form-grid input[type="range"]::-webkit-slider-runnable-track{background:linear-gradient(90deg,#7aa2e0 var(--pkp,0%),#232b3b 0)}
+[data-theme="dark"] .form-grid input[type="range"]::-moz-range-track{background:#232b3b}
+
 /* ============ stats / chart ============ */
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .stat3 .s{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
@@ -852,7 +882,7 @@ main{display:block}
 
       <div class="foot">
         <p>4개 층 · 멤버 9명 · 오늘 기록 <b id="footTotal">0</b>건 · 데이터는 이 기기에 저장됩니다</p>
-        <p class="v">DW AI 오피스 v21 · 실제 기록과 진행 중인 작업만 표시합니다</p>
+        <p class="v">DW AI 오피스 v22 · 실제 기록과 진행 중인 작업만 표시합니다</p>
         <p class="names">회장님 · 피비서 · 클부장 · 그록 차장 · 지과장 · 제미대리 · 피주임 · 피사원 · 피인턴</p>
       </div>
     </section>
@@ -951,7 +981,39 @@ main{display:block}
 
     <!-- ================= AI LIMIT ================= -->
     <section class="view" data-view="limit">
-      <div class="view-head"><h2>AI한도</h2><p>멤버별 일일 사용량 · 매일 자정 리셋</p></div>
+      <div class="view-head"><h2>AI한도</h2><p>피클 사용량 직접 기록 · 매일 새벽 4시 초기화</p></div>
+      <div class="card">
+        <div class="row-title">
+          <span>🐶 피클 일일 사용량</span>
+          <span class="chip chip-green" id="pkStatus">여유</span>
+        </div>
+        <p class="hint" style="margin:0 0 11px">자동 연동이 아니라 직접 입력해 두는 기록이에요. 피클 앱 <b>나의 피클 → 일일 사용량 한도</b>에 보이는 사용량(%)을 그대로 적어 주세요.</p>
+        <div class="pk-track" aria-hidden="true">
+          <div class="pk-fill" id="pkFill"></div>
+          <div class="pk-mid"></div>
+        </div>
+        <div class="pk-nums">
+          <div class="pk-num used"><div class="k">사용량</div><b id="pkUsedNum">0%</b></div>
+          <div class="pk-num left"><div class="k">남은 용량</div><b id="pkLeftNum">100%</b></div>
+        </div>
+        <div class="pk-reset">
+          <span>⏰ 다음 초기화까지 <b id="pkLeftTime">—</b></span>
+          <span id="pkNextAt">—</span>
+        </div>
+        <form id="pkForm" class="form-grid" autocomplete="off">
+          <label for="pkNum">사용량(%) — 슬라이더나 숫자로 입력
+            <div class="pk-row">
+              <input type="range" id="pkRange" min="0" max="100" step="1" value="0" aria-label="피클 사용량 슬라이더">
+              <input type="number" id="pkNum" min="0" max="100" step="1" value="0" inputmode="numeric" placeholder="0">
+            </div>
+          </label>
+          <div class="two">
+            <label for="pkFull">전체 초기화 티켓<input type="number" id="pkFull" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+            <label for="pkHalf">절반 초기화 티켓<input type="number" id="pkHalf" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          </div>
+          <button class="btn primary wide" type="submit">사용량 · 티켓 저장</button>
+        </form>
+      </div>
       <div class="card quota-top">
         <div class="quota-ring" id="quotaRing" style="--pct:0%"><b id="quotaPct">0%</b></div>
         <div>
@@ -966,7 +1028,7 @@ main{display:block}
       </div>
       <div class="card">
         <div class="row-title"><span>한도 안내</span><span class="chip chip-gold">Free 플랜</span></div>
-        <p class="hint" style="margin:0">지금은 기록된 AI 사용량이 없어 모두 0이에요. 사용량은 실제 기록이 있을 때만 늘어나고, 한도는 매일 자정에 초기화됩니다.</p>
+        <p class="hint" style="margin:0">지금은 기록된 AI 사용량이 없어 모두 0이에요. 사용량은 실제 기록이 있을 때만 늘어나고, 한도는 매일 새벽 4시에 초기화됩니다.</p>
       </div>
     </section>
 
@@ -1160,7 +1222,7 @@ const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return 
 const root = document.documentElement;
 
 /* ================= storage ================= */
-const NS = 'dw.office.v21.';
+const NS = 'dw.office.v22.';
 const memStore = {};
 const db = {
   get(key, fallback) {
@@ -1870,14 +1932,17 @@ const SCHEDULES = [
   { name: '네이버 리뷰 답글 초안', at: '일시정지', on: false, note: '손님 리뷰 답글 초안 · 다시 켤 때 재개' }
 ];
 
-/* v21: 저장 키를 새로 올리되, 이전 버전에 남은 기록은 그대로 옮겨 옵니다 */
+/* v22: 저장 키를 새로 올리되, 이전 버전(v21·v20)에 남은 기록은 그대로 옮겨 옵니다 */
+const LEGACY_NS = ['dw.office.v21.', 'dw.office.v20.'];
+const LEGACY_KEYS = ['theme', 'style', 'motion', 'acts', 'entries', 'events', 'bookings', 'revenue', 'usage', 'usageDate', 'seed21', 'notifSeenAt', 'pkUsed', 'pkDay', 'pkTickets'];
 function migrateLegacy() {
-  const from = 'dw.office.v20.';
-  ['theme', 'style', 'motion', 'acts', 'entries', 'events', 'bookings', 'revenue', 'usage', 'usageDate'].forEach(k => {
+  LEGACY_KEYS.forEach(k => {
     try {
       if (localStorage.getItem(NS + k) !== null) return;
-      const raw = localStorage.getItem(from + k);
-      if (raw !== null) localStorage.setItem(NS + k, raw);
+      for (const from of LEGACY_NS) {
+        const raw = localStorage.getItem(from + k);
+        if (raw !== null) { localStorage.setItem(NS + k, raw); return; }
+      }
     } catch (e) { /* file:// or private mode */ }
   });
 }
@@ -2646,13 +2711,84 @@ function renderQuota() {
   }).join('');
 }
 
+/* 피클 초기화 기준: 매일 새벽 4시 (자정 아님) */
+const RESET_HOUR = 4;
+function dayKeyOf(d = new Date()) {
+  const t = new Date(d.getTime());
+  if (t.getHours() < RESET_HOUR) t.setDate(t.getDate() - 1);
+  return isoOf(t);
+}
+function nextResetAt(d = new Date()) {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), RESET_HOUR, 0, 0);
+  if (t <= d) t.setDate(t.getDate() + 1);
+  return t;
+}
 function resetLeft() {
-  const now = new Date();
-  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
-  const ms = end - now;
+  const ms = nextResetAt() - new Date();
   const h = Math.floor(ms / 3600000);
   const m = Math.floor((ms % 3600000) / 60000);
   return `${h}시간 ${m}분`;
+}
+
+/* ================= 피클 일일 사용량 게이지 ================= */
+/* 자동 연동이 아닙니다. 피클 앱 '나의 피클 → 일일 사용량 한도'에 보이는 사용량(%)을 직접 적는 기록이고,
+   새벽 4시가 지나면 [4시 기준 날짜 키]가 바뀌면서 0%로 돌아갑니다. 기본값은 0%입니다. */
+const PK_MAX = 100;
+const clampPct = v => Math.max(0, Math.min(PK_MAX, Math.round(Number(v) || 0)));
+function pkUsage() {
+  const day = dayKeyOf();
+  let used = clampPct(db.get('pkUsed', 0));
+  if (db.get('pkDay', null) !== day) {
+    used = 0;
+    db.set('pkDay', day);
+    db.set('pkUsed', 0);
+  }
+  return used;
+}
+function pkTickets() {
+  const t = db.get('pkTickets', {}) || {};
+  return { full: Math.max(0, Math.floor(Number(t.full) || 0)), half: Math.max(0, Math.floor(Number(t.half) || 0)) };
+}
+function pkTone(left) {
+  if (left <= 0) return { cls: 'chip-red', label: '모두 사용' };
+  if (left < 20) return { cls: 'chip-red', label: '얼마 안 남음' };
+  if (left < 50) return { cls: 'chip-gold', label: '주의' };
+  return { cls: 'chip-green', label: '여유' };
+}
+function pkFillBg(left) {
+  if (left < 20) return 'linear-gradient(90deg,#e8927f,#c1483c)';
+  if (left < 50) return 'linear-gradient(90deg,#e8c887,#c09334)';
+  return 'linear-gradient(90deg,#7aa2e0,#3d63a8)';
+}
+function paintPickle(used) {
+  const u = clampPct(used);
+  const left = PK_MAX - u;
+  const tone = pkTone(left);
+  const fill = $('#pkFill');
+  if (fill) {
+    fill.style.width = (u > 0 ? Math.max(u, 1.5) : 0) + '%';
+    fill.style.background = pkFillBg(left);
+  }
+  $('#pkUsedNum').textContent = u + '%';
+  $('#pkLeftNum').textContent = left + '%';
+  const chip = $('#pkStatus');
+  chip.textContent = tone.label;
+  chip.className = 'chip ' + tone.cls;
+  $('#pkRange').style.setProperty('--pkp', u + '%');
+  $('#pkLeftTime').textContent = resetLeft() + ' 남음';
+  const nx = nextResetAt();
+  $('#pkNextAt').textContent = `${nx.getMonth() + 1}월 ${nx.getDate()}일 새벽 4시`;
+}
+function renderPickle() {
+  const used = pkUsage();
+  paintPickle(used);
+  const t = pkTickets();
+  const fullEl = $('#pkFull'), halfEl = $('#pkHalf');
+  if (document.activeElement !== fullEl) fullEl.value = t.full ? t.full : '';
+  if (document.activeElement !== halfEl) halfEl.value = t.half ? t.half : '';
+  const num = $('#pkNum'), range = $('#pkRange');
+  if (document.activeElement !== num) num.value = used;
+  if (document.activeElement !== range) range.value = used;
 }
 
 /* ================= apply ================= */
@@ -2813,7 +2949,7 @@ function switchTab(name) {
   if (name === 'meeting') renderMeeting();
   if (name === 'dashboard') renderDashboard();
   if (name === 'calendar') renderCalendar();
-  if (name === 'limit') renderQuota();
+  if (name === 'limit') { renderPickle(); renderQuota(); }
   if (name === 'apply') renderApply();
   if (name === 'revenue') renderRevenue();
   if (name === 'b2b') renderB2B();
@@ -2840,8 +2976,8 @@ function boot() {
   /* 오늘 실제로 끝낸 일을 처음 한 번만 불러옵니다 */
   seedRealWork();
 
-  /* daily usage reset — 실제 사용량만 집계되며 시작값은 0 */
-  const todayKey = todayIso();
+  /* daily usage reset — 피클 기준 매일 새벽 4시, 실제 사용량만 집계되며 시작값은 0 */
+  const todayKey = dayKeyOf();
   if (db.get('usageDate', null) !== todayKey) {
     const zeros = {};
     MEMBERS.forEach(m => { zeros[m.id] = 0; });
@@ -2856,6 +2992,7 @@ function boot() {
   renderDashboard();
   renderCalendar();
   renderQuota();
+  renderPickle();
   renderApply();
   renderRevenue();
   renderB2B();
@@ -3027,9 +3164,40 @@ $('#resetUsage').addEventListener('click', () => {
   const zeros = {};
   MEMBERS.forEach(m => { zeros[m.id] = 0; });
   db.set('usage', zeros);
-  db.set('usageDate', isoOf(new Date()));
+  db.set('usageDate', dayKeyOf());
   renderQuota();
   toast('오늘 기록된 사용량을 초기화했어요');
+});
+
+/* 피클 일일 사용량 게이지 — 슬라이더·숫자 입력, 저장은 버튼(또는 Enter) */
+$('#pkRange').addEventListener('input', e => {
+  const n = clampPct(e.target.value);
+  $('#pkNum').value = n;
+  paintPickle(n);
+});
+$('#pkNum').addEventListener('input', e => {
+  const n = clampPct(e.target.value);
+  $('#pkRange').value = n;
+  paintPickle(n);
+});
+$('#pkNum').addEventListener('blur', e => { e.target.value = clampPct(e.target.value); });
+['pkFull', 'pkHalf'].forEach(id => {
+  $('#' + id).addEventListener('change', e => {
+    e.target.value = Math.max(0, Math.floor(Number(e.target.value) || 0)) || '';
+  });
+});
+$('#pkForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const used = clampPct($('#pkNum').value);
+  const full = Math.max(0, Math.floor(Number($('#pkFull').value) || 0));
+  const half = Math.max(0, Math.floor(Number($('#pkHalf').value) || 0));
+  db.set('pkDay', dayKeyOf());
+  db.set('pkUsed', used);
+  db.set('pkTickets', { full, half });
+  renderPickle();
+  toast(used > 0
+    ? `피클 사용량 ${used}% · 남은 용량 ${100 - used}%로 기록했어요`
+    : '피클 사용량을 0%로 기록했어요');
 });
 
 $('#applyFilters').addEventListener('click', e => {
@@ -3109,6 +3277,7 @@ setInterval(tickClock, 20000);
 setInterval(() => {
   if ($('[data-view="limit"]').classList.contains('is-active')) {
     $('#resetText').textContent = '리셋까지 ' + resetLeft();
+    renderPickle();
   }
 }, 30000);
 
